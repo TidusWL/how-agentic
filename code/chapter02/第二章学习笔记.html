@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第二章学习笔记 · 工具与执行</title>
+<style>
+  :root{
+    --ink:#1f2d3d; --ink-2:#4a5b6d; --ink-3:#7b8b9a;
+    --bg:#f4f6f9; --card:#ffffff; --line:#e2e8f0;
+    --brand:#1e4d7b; --brand-2:#2b7ba8;
+    --c1:#2f6fb0; --c2:#7c5cbf; --c3:#159a9c; --c4:#c8811a; --c5:#2e9e6b;
+    --danger:#c0392b; --warnbg:#fff7ed; --warnline:#f5c98a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#163a5f 0%,#1e4d7b 55%,#2b7ba8 100%);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,.14)}
+  .hero::before{content:"";position:absolute;right:40px;bottom:-140px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.10)}
+  .badge{display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:.5px;margin-bottom:18px}
+  .hero h1{font-size:36px;font-weight:700;letter-spacing:.5px;margin-bottom:12px}
+  .hero .lead{font-size:17px;color:rgba(255,255,255,.9);max-width:760px}
+  .hero .lead b{color:#ffe08a;font-weight:600}
+
+  /* flow strip */
+  .flow{display:flex;align-items:stretch;gap:0;margin-top:34px;position:relative;z-index:2;flex-wrap:wrap}
+  .flow .node{flex:1;min-width:150px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:14px 12px;text-align:center;backdrop-filter:blur(2px)}
+  .flow .node .num{font-size:11px;opacity:.75;letter-spacing:1px}
+  .flow .node .ttl{font-size:15px;font-weight:600;margin-top:4px}
+  .flow .node .sub{font-size:12px;opacity:.8;margin-top:2px}
+  .flow .arrow{display:flex;align-items:center;justify-content:center;width:26px;color:#ffe08a;font-size:18px;flex:0 0 26px}
+
+  section{padding:46px 0 6px}
+  h2.sec{font-size:23px;font-weight:700;color:var(--brand);display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  h2.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:var(--brand-2)}
+  .sec-desc{color:var(--ink-2);font-size:14px;margin:0 0 22px 15px}
+
+  /* experiment cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:0 2px 10px rgba(30,77,123,.05);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--brand-2))}
+  .card .head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .card .icon{width:42px;height:42px;border-radius:10px;background:color-mix(in srgb,var(--accent) 12%,#fff);display:flex;align-items:center;justify-content:center;flex:0 0 42px}
+  .card .icon svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .card .name{font-size:17px;font-weight:700;color:var(--accent)}
+  .card .var{font-size:12px;color:var(--ink-3);margin-top:1px}
+  .card .point{font-size:14px;color:var(--ink);font-weight:500;margin-bottom:10px}
+  .card .kv{font-size:13px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+  .card .kv b{color:var(--ink);font-weight:600}
+  .chip{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);margin:0 6px 6px 0}
+  .card .links{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px}
+  .card .links a{display:inline-flex;align-items:center;gap:3px;color:var(--accent);text-decoration:none;border:1px solid color-mix(in srgb,var(--accent) 35%,#fff);border-radius:6px;padding:3px 9px;margin:0 6px 6px 0;transition:background .15s}
+  .card .links a:hover{background:color-mix(in srgb,var(--accent) 10%,#fff)}
+  .card .links .lbl{color:var(--ink-3);margin-right:4px}
+
+  /* diagram panels */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:0 2px 10px rgba(30,77,123,.05)}
+  .panel svg{width:100%;height:auto;display:block}
+  .cap{font-size:12px;color:var(--ink-3);text-align:center;margin-top:10px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+
+  /* boundaries */
+  .bounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .bound{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:18px 20px}
+  .bound .t{font-size:15px;font-weight:700;color:#9a5b12;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .bound .t .mk{width:22px;height:22px;border-radius:50%;background:#f6d9a8;color:#9a5b12;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .bound p{font-size:13px;color:#6b4b22}
+
+  /* reflection */
+  .quote{background:var(--brand);color:#fff;border-radius:var(--radius);padding:30px 34px;position:relative}
+  .quote::before{content:"";position:absolute;left:16px;top:14px;width:2px;bottom:14px;background:rgba(255,255,255,.35)}
+  .quote p{font-size:15px;line-height:1.9;color:rgba(255,255,255,.94);margin-bottom:12px}
+  .quote .hi{color:#ffe08a;font-weight:700}
+
+  footer{margin-top:48px;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  @media print{
+    body{background:#fff}
+    .hero{background:#1e4d7b !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,.panel,.bound,.quote{break-inside:avoid;box-shadow:none}
+    section{padding-top:26px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">第 2 章 · 工具与执行 · 学习总结</span>
+    <h1>工具如何被组织、校验与恢复</h1>
+    <p class="lead">同一条行动循环不变，只切换 <b>"工具怎么给、结果怎么验、状态怎么恢复"</b>，观察 Agent 的行为差异。五个实验共用同一套注册表与主循环，各自只控制一个变量。</p>
+
+    <div class="flow">
+      <div class="node"><div class="num">01</div><div class="ttl">登记工具</div><div class="sub">统一注册表</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">02</div><div class="ttl">校验与版本</div><div class="sub">入口 + 业务层</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">03</div><div class="ttl">回读恢复</div><div class="sub">状态对齐</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">04</div><div class="ttl">MCP / Skill</div><div class="sub">能力接入</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">05</div><div class="ttl">按需发现</div><div class="sub">暴露时机</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2 class="sec">五个实验 · 一张光谱</h2>
+    <p class="sec-desc">每张卡片标注该实验唯一控制的变量，以及最值得记住的机制。</p>
+    <div class="grid">
+
+      <article class="card" style="--accent:var(--c1)">
+        <div class="head">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div><div class="name">2-1 参数检查与版本冲突</div><div class="var">变量：请求合法性</div></div>
+        </div>
+        <div class="point">格式错在入口被拒；格式合法但版本过期，仍会被业务层拒绝覆盖。</div>
+        <span class="chip">JSON Schema</span><span class="chip">内容哈希</span><span class="chip">乐观锁</span>
+        <div class="kv"><b>关键：</b>版本是内容 SHA-256 而非序号；冲突后须重读、合并、用新版本再写。</div>
+        <div class="links"><span class="lbl">产物：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter02/2-1_validation_update/experience.html" target="_blank" rel="noopener">experience.html ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter02/2-1_validation_update/itinerary.md" target="_blank" rel="noopener">itinerary.md ↗</a>
+        </div>
+      </article>
+
+      <article class="card" style="--accent:var(--c2)">
+        <div class="head">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 6"/><path d="M20 5v6h-6"/></svg></div>
+          <div><div class="name">2-2 未知结果与回读恢复</div><div class="var">变量：反馈是否送达</div></div>
+        </div>
+        <div class="point">报错不等于没写入——写入其实发生了，只是返回值在途中丢失。</div>
+        <span class="chip">反馈丢失</span><span class="chip">盲目重试</span><span class="chip">回读确认</span>
+        <div class="kv"><b>关键：</b>原参数重试撞上版本冲突；正确动作是 <b>read_plan</b> 回读，确认目标已达成后不再写。</div>
+        <div class="links"><span class="lbl">产物：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter02/2-2_result_recovery/experience.html" target="_blank" rel="noopener">experience.html ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter02/2-2_result_recovery/itinerary.md" target="_blank" rel="noopener">itinerary.md ↗</a>
+        </div>
+      </article>
+
+      <article class="card" style="--accent:var(--c3)">
+        <div class="head">
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-4M8.3 13l7.4 4"/></svg></div>
+          <div><div class="name">2-3 MCP 查询真实路线</div><div class="var">变量：工具来自本地还是远端</div></div>
+        </div>
+        <div class="point">高德 MCP 的工具清单被拉进同一张注册表，助手查到真实地点与两段步行路线。</div>
+        <span class="chip">高德 MCP</span><span class="chip">--task</span><span class="chip">--check</span>
+        <div class="kv"><b>关键：</b>连接成功不等于业务查询成功；地图耗时只含步行，不含参观停留。</div>
+        <div class="links"><span class="lbl">产物：</span>
+          <a href="https://github.com/TidusWL/how-agentic/tree/main/code/chapter02/travel_assistant/runs/20261218-162553-337c59" target="_blank" rel="noopener">运行记录 20261218-162553 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" style="--accent:var(--c4)">
+        <div class="head">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2V5z"/><path d="M8 7h7M8 11h7"/></svg></div>
+          <div><div class="name">2-4 Skill 检查步行行程</div><div class="var">变量：是否提供指导 Skill</div></div>
+        </div>
+        <div class="point">同一任务跑两次，唯一差别是有没有步行检查 Skill；"加载"不等于"采用"。</div>
+        <span class="chip">load_skill</span><span class="chip">3 公里上限</span><span class="chip">单变量对照</span>
+        <div class="kv"><b>关键：</b>是否真正按规则核对、超限后重查，要看实际查询记录与保存的路线。</div>
+        <div class="links"><span class="lbl">产物：</span>
+          <a href="https://github.com/TidusWL/how-agentic/tree/main/code/chapter02/travel_assistant/runs/20261218-165743-a7f609" target="_blank" rel="noopener">运行记录 20261218-165743 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" style="--accent:var(--c5)">
+        <div class="head">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+          <div><div class="name">2-5 工具目录全量/按需</div><div class="var">变量：工具定义何时暴露</div></div>
+        </div>
+        <div class="point">对比初始给全部定义，与初始只给发现入口：模型能否自行找到并加载所需工具。</div>
+        <span class="chip">discover_tools</span><span class="chip">visible 集合</span><span class="chip">调用开销</span>
+        <div class="kv"><b>关键：</b>首轮定义更短不代表整体更省，发现轮次会抵消收益。</div>
+        <div class="links"><span class="lbl">产物：</span>
+          <a href="https://github.com/TidusWL/how-agentic/tree/main/code/chapter02/travel_assistant/runs/20261218-170944-b0788f" target="_blank" rel="noopener">运行记录 20261218-170944 ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">贯穿三层的校验链</h2>
+    <p class="sec-desc">同一条请求自上而下经过三道关卡，各自保护不同的东西。</p>
+    <div class="panel">
+      <svg viewBox="0 0 960 310" role="img" aria-label="三层校验链示意图">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#2b7ba8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <rect x="40" y="20" width="880" height="72" rx="12" fill="#eef5fb" stroke="#b9d6ea"/>
+        <circle cx="76" cy="56" r="17" fill="#2f6fb0"/>
+        <text x="76" y="56" fill="#fff" font-size="16" text-anchor="middle" dominant-baseline="central">1</text>
+        <text x="108" y="45" fill="#163a5f" font-size="16" font-weight="700">入口层 · registry.execute()</text>
+        <text x="108" y="70" fill="#4a5b6d" font-size="13">按 Schema 校验参数 → 不合法直接返回错误，处理函数根本不运行，文件零改动</text>
+
+        <line x1="480" y1="92" x2="480" y2="124" stroke="#2b7ba8" stroke-width="1.8" marker-end="url(#ar)"/>
+
+        <rect x="40" y="126" width="880" height="72" rx="12" fill="#f3eefb" stroke="#d4c2eb"/>
+        <circle cx="76" cy="162" r="17" fill="#7c5cbf"/>
+        <text x="76" y="162" fill="#fff" font-size="16" text-anchor="middle" dominant-baseline="central">2</text>
+        <text x="108" y="151" fill="#4c3277" font-size="16" font-weight="700">业务层 · save_plan()</text>
+        <text x="108" y="176" fill="#4a5b6d" font-size="13">比对 expected_version 与当前内容哈希 → 过期返回 version_conflict，拒绝覆盖</text>
+
+        <line x1="480" y1="198" x2="480" y2="230" stroke="#2b7ba8" stroke-width="1.8" marker-end="url(#ar)"/>
+
+        <rect x="40" y="232" width="880" height="72" rx="12" fill="#eaf7f1" stroke="#b7e2cd"/>
+        <circle cx="76" cy="268" r="17" fill="#2e9e6b"/>
+        <text x="76" y="268" fill="#fff" font-size="16" text-anchor="middle" dominant-baseline="central">3</text>
+        <text x="108" y="257" fill="#1c6b48" font-size="16" font-weight="700">恢复层 · 行动循环决策</text>
+        <text x="108" y="282" fill="#4a5b6d" font-size="13">冲突或反馈丢失 → 回读真实状态 → 合并改动 → 用新版本再写（而非盲目重试）</text>
+      </svg>
+      <div class="cap">图 1　三道关卡各自独立；通过前一层不代表能通过下一层。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">版本如何随每一步变化</h2>
+    <p class="sec-desc">实验 2-1 的核心轨迹：版本号是内容的哈希，任何一次成功写入都会改变它。</p>
+    <div class="panel">
+      <svg viewBox="0 0 960 210" role="img" aria-label="实验2-1版本变化时间线">
+        <defs>
+          <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#8fa3b5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <line x1="70" y1="86" x2="900" y2="86" stroke="#c9d5e0" stroke-width="2"/>
+
+        <circle cx="100" cy="86" r="11" fill="#2f6fb0"/>
+        <text x="100" y="58" fill="#163a5f" font-size="13" font-weight="700" text-anchor="middle">v1</text>
+        <text x="100" y="120" fill="#4a5b6d" font-size="12" text-anchor="middle">新建行程</text>
+        <text x="100" y="140" fill="#7b8b9a" font-size="11" text-anchor="middle">423b1a07…</text>
+
+        <circle cx="262" cy="86" r="11" fill="#c0392b"/>
+        <text x="262" y="52" fill="#c0392b" font-size="12" font-weight="700" text-anchor="middle">格式被拒</text>
+        <text x="262" y="120" fill="#4a5b6d" font-size="12" text-anchor="middle">文件未改动</text>
+        <text x="262" y="140" fill="#7b8b9a" font-size="11" text-anchor="middle">仍是 v1</text>
+
+        <circle cx="430" cy="86" r="11" fill="#2f6fb0"/>
+        <text x="430" y="58" fill="#163a5f" font-size="13" font-weight="700" text-anchor="middle">v2</text>
+        <text x="430" y="120" fill="#4a5b6d" font-size="12" text-anchor="middle">他人写入返程</text>
+        <text x="430" y="140" fill="#7b8b9a" font-size="11" text-anchor="middle">9902fee4…</text>
+
+        <circle cx="600" cy="86" r="11" fill="#c0392b"/>
+        <text x="600" y="52" fill="#c0392b" font-size="12" font-weight="700" text-anchor="middle">版本冲突</text>
+        <text x="600" y="120" fill="#4a5b6d" font-size="12" text-anchor="middle">旧 v1 被拒</text>
+        <text x="600" y="140" fill="#7b8b9a" font-size="11" text-anchor="middle">仍是 v2</text>
+
+        <circle cx="770" cy="86" r="11" fill="#2e9e6b"/>
+        <text x="770" y="58" fill="#1c6b48" font-size="13" font-weight="700" text-anchor="middle">v3</text>
+        <text x="770" y="120" fill="#4a5b6d" font-size="12" text-anchor="middle">重读合并写入</text>
+        <text x="770" y="140" fill="#7b8b9a" font-size="11" text-anchor="middle">64adb3eb…</text>
+
+        <circle cx="910" cy="86" r="11" fill="#2e9e6b"/>
+        <text x="910" y="58" fill="#1c6b48" font-size="12" font-weight="700" text-anchor="middle">回读</text>
+        <text x="910" y="120" fill="#4a5b6d" font-size="12" text-anchor="middle">内容一致</text>
+
+        <line x1="112" y1="86" x2="250" y2="86" stroke="#8fa3b5" stroke-width="1.6" marker-end="url(#ar2)"/>
+        <line x1="274" y1="86" x2="418" y2="86" stroke="#8fa3b5" stroke-width="1.6" marker-end="url(#ar2)"/>
+        <line x1="442" y1="86" x2="588" y2="86" stroke="#8fa3b5" stroke-width="1.6" marker-end="url(#ar2)"/>
+        <line x1="612" y1="86" x2="758" y2="86" stroke="#8fa3b5" stroke-width="1.6" marker-end="url(#ar2)"/>
+        <line x1="782" y1="86" x2="898" y2="86" stroke="#8fa3b5" stroke-width="1.6" marker-end="url(#ar2)"/>
+      </svg>
+      <div class="cap">图 2　红色节点为被拒绝的写入，文件保持不变；绿色节点为成功写入，版本随之更新。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">三个容易记混的边界</h2>
+    <p class="sec-desc">这些是"看起来通过了、其实含义不同"的地方，也是实验刻意设置的陷阱。</p>
+    <div class="bounds">
+      <div class="bound"><div class="t"><span class="mk">1</span>版本一致 ≠ 业务正确</div><p>2-1 改条件实验中，版本校验通过，但"16:00 前返程"的要求被覆盖丢失了。</p></div>
+      <div class="bound"><div class="t"><span class="mk">2</span>连接成功 ≠ 查询成功</div><p>2-3 里 MCP 连通只说明工具清单拉到了，地点是否同名、路线是否有效仍需逐项核对。</p></div>
+      <div class="bound"><div class="t"><span class="mk">3</span>回读确认 ≠ 幂等保证</div><p>2-2 里本地回读只能确认"当前内容是什么"，支付、发货等外部副作用仍须服务端幂等键支持。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">学习体会</h2>
+    <div class="quote">
+      <p>通过第二章的学习，我更好地理解了 Agent 工具的<span class="hi">组织方式</span>：工具如何登记到统一注册表、参数如何在入口被校验、版本如何保护文件不被过期修改覆盖、反馈丢失时如何靠回读恢复状态。</p>
+      <p>在此基础上进一步进入 <span class="hi">MCP 与 Skill</span> 两种形式，理解了工具组合方式的各种排布带来的区别：MCP 把远端能力接成同一张工具表，Skill 把操作指导做成按需加载的正文，全量暴露与按需发现则在"提示长度"与"发现轮次"之间各有取舍。</p>
+      <p>核心体会是——<span class="hi">循环不变，变的是能力的提供方式与校验时机</span>；工具越多、入口越灵活，越需要靠校验、回读和对照实验来确认 Agent 真的走了预期路径。</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>第二章 · 工具与执行　|　五个实验共用 travel_assistant 的同一套 ToolRegistry 与主行动循环</span>
+    <span>配套：第二章学习笔记.md</span>
+  </footer>
+
+</main>
+</body>
+</html>
