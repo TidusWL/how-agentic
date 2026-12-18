@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学习笔记 · How-Agentic</title>
+<style>
+  :root{
+    --ink:#1f2d3d; --ink-2:#4a5b6d; --ink-3:#7b8b9a;
+    --bg:#f4f6f9; --card:#fff; --line:#e2e8f0;
+    --brand:#163a5f; --brand2:#2b7ba8; --accent:#1e4d7b;
+    --done:#2e9e6b; --todo:#9aa7b4; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  .hero{background:linear-gradient(135deg,#102b49 0%,#163a5f 50%,#2b7ba8 100%);color:#fff;padding:58px 0 62px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-90px;top:-90px;width:350px;height:350px;border-radius:50%;border:1px solid rgba(255,255,255,.13)}
+  .hero::before{content:"";position:absolute;right:60px;bottom:-150px;width:270px;height:270px;border-radius:50%;border:1px solid rgba(255,255,255,.09)}
+  .kicker{display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:.5px;margin-bottom:16px}
+  .hero h1{font-size:36px;font-weight:700;margin-bottom:10px}
+  .hero p{font-size:16px;color:rgba(255,255,255,.9);max-width:680px}
+  .hero .meta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+  .hero .meta span{font-size:12px;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:3px 10px;background:rgba(255,255,255,.08)}
+  .hero a{color:#ffe08a}
+
+  section{padding:44px 0 4px}
+  h2.sec{font-size:22px;color:var(--accent);font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  h2.sec::before{content:"";width:5px;height:21px;border-radius:3px;background:var(--brand2)}
+  .desc{color:var(--ink-2);font-size:14px;margin:0 0 20px 15px}
+
+  .chapter{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-bottom:16px;box-shadow:0 2px 12px rgba(22,58,95,.05);position:relative;overflow:hidden}
+  .chapter.done{border-left:4px solid var(--done)}
+  .chapter.soon{opacity:.72;border-left:4px solid var(--todo)}
+  .chapter .top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .chapter .no{font-size:13px;font-weight:700;color:var(--brand2);letter-spacing:1px}
+  .chapter h3{font-size:19px;margin:4px 0 6px}
+  .chapter .sub{font-size:14px;color:var(--ink-2);max-width:720px}
+  .status{font-size:12px;font-weight:600;border-radius:999px;padding:4px 12px;white-space:nowrap}
+  .status.ok{background:#e7f6ef;color:#1c6b48}
+  .status.wait{background:#eef1f4;color:#687684}
+  .tags{margin-top:14px}
+  .tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 9px;margin:0 6px 6px 0;color:var(--ink-2)}
+  .entry{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px;padding-top:15px;border-top:1px dashed var(--line)}
+  .btn{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:13px;font-weight:600;
+       border-radius:8px;padding:8px 14px;transition:transform .12s,background .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.ghost{background:#f4f7fa;color:var(--accent);border:1px solid var(--line)}
+  .evidence{margin-top:14px;font-size:12px;color:var(--ink-3)}
+  .evidence a{color:var(--brand2);text-decoration:none;margin-right:12px;white-space:nowrap;display:inline-block;margin-bottom:4px}
+  .evidence a:hover{text-decoration:underline}
+  .soon .entry{display:none}
+
+  .guide{background:#fff8ec;border:1px solid #f0d8a8;border-radius:12px;padding:20px 22px;font-size:13px;color:#6b4b22}
+  .guide ol{margin-left:20px;margin-top:8px}
+  .guide li{margin-bottom:5px}
+  .guide code{background:#fbe9c9;border-radius:4px;padding:1px 5px;font-family:ui-monospace,Consolas,monospace}
+
+  footer{margin-top:46px;padding:22px 0 38px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @media(max-width:640px){.hero h1{font-size:28px}.chapter{padding:20px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">How-Agentic · 学习成果导航</span>
+    <h1>我的智能体学习笔记</h1>
+    <p>按章节沉淀《从零开始设计智能体》的学习笔记、实验产出与对照证据。点击章节卡片进入对应笔记页，后续章节完成后在此追加。</p>
+    <div class="meta">
+      <span>仓库：TidusWL/how-agentic</span>
+      <span>已完成：<a href="#ch2">第 2 章 · 工具与执行</a></span>
+      <span>持续更新中</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="chapters">
+    <h2 class="sec">章节目录</h2>
+    <p class="desc">绿色为已完成并附证据，灰色为待学习章节（占位，完成后替换即可）。</p>
+
+    <article class="chapter done" id="ch2">
+      <div class="top">
+        <div>
+          <div class="no">CHAPTER 02</div>
+          <h3>工具与执行</h3>
+          <div class="sub">从工具登记与校验，到版本冲突与结果恢复，再到 MCP、Skill 与按需发现——理解 Agent 如何组织能力、校验输入并确认真实状态。</div>
+        </div>
+        <span class="status ok">● 已完成</span>
+      </div>
+      <div class="tags">
+        <span class="tag">参数校验</span><span class="tag">版本冲突</span><span class="tag">回读恢复</span>
+        <span class="tag">MCP</span><span class="tag">Skill</span><span class="tag">工具发现</span>
+      </div>
+      <div class="entry">
+        <a class="btn primary" href="./code/chapter02/第二章学习笔记.html" target="_blank" rel="noopener">打开图文笔记 ↗</a>
+        <a class="btn ghost" href="./code/chapter02/第二章学习笔记.md" target="_blank" rel="noopener">Markdown 版 ↗</a>
+      </div>
+      <div class="evidence">
+        <strong>实验证据：</strong>
+        <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter02/2-1_validation_update/experience.html" target="_blank" rel="noopener">2-1 experience ↗</a>
+        <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter02/2-2_result_recovery/experience.html" target="_blank" rel="noopener">2-2 experience ↗</a>
+        <a href="https://github.com/TidusWL/how-agentic/tree/main/code/chapter02/travel_assistant/runs/20261218-162553-337c59" target="_blank" rel="noopener">2-3 运行记录 ↗</a>
+        <a href="https://github.com/TidusWL/how-agentic/tree/main/code/chapter02/travel_assistant/runs/20261218-165743-a7f609" target="_blank" rel="noopener">2-4 运行记录 ↗</a>
+        <a href="https://github.com/TidusWL/how-agentic/tree/main/code/chapter02/travel_assistant/runs/20261218-170944-b0788f" target="_blank" rel="noopener">2-5 运行记录 ↗</a>
+      </div>
+    </article>
+
+    <article class="chapter soon">
+      <div class="top">
+        <div><div class="no">CHAPTER 03</div><h3>上下文与记忆</h3><div class="sub">待学习后补充笔记与实验证据。</div></div>
+        <span class="status wait">○ 待学习</span>
+      </div>
+    </article>
+
+    <article class="chapter soon">
+      <div class="top">
+        <div><div class="no">CHAPTER 04+</div><h3>后续章节</h3><div class="sub">按同样结构追加章节卡片，保持目录连贯。</div></div>
+        <span class="status wait">○ 待学习</span>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2 class="sec">如何新增一章</h2>
+    <div class="guide">
+      <ol>
+        <li>在 <code>code/chapter0X/</code> 下放好该章笔记（HTML / Markdown）与实验产物。</li>
+        <li>复制上面 <code>chapter done</code> 卡片，改章节号、标题、简介与标签。</li>
+        <li>把 <code>class="chapter soon"</code> 改为 <code>chapter done</code>，填上笔记相对链接与 GitHub 证据链接。</li>
+        <li>删除对应的占位卡片，进度徽章改为 <code>● 已完成</code>。</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <span>本页为个人学习导航，与上游项目文档相互独立。</span>
+    <span>当前进度：第 2 章完成 · 持续更新</span>
+  </footer>
+
+</main>
+</body>
+</html>
