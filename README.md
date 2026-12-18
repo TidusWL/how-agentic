@@ -10,6 +10,7 @@
   <img src="https://visitor-badge.laobi.icu/badge?page_id=datawhalechina.how-agentic&left_color=%23555&right_color=%23007ec6" alt="访问计数 · Visitors">
 </div>
 
+> 📒 **个人学习笔记导航（fork 维护）**：[打开学习成果首页](./index.html) · [第 2 章：工具与执行](./code/chapter02/第二章学习笔记.html)
 
 ## 🎯 项目介绍
 
@@ -67,7 +68,6 @@
 
 - **本地运行**：进入对应章节目录，按 `README.md` 配置环境即可。若章节需要外部素材与数据，按 [`resources/下载与放置.md`](resources/下载与放置.md) 下载放置一次资源包，供多章共用。
 - **云端运行（推荐 GPU 章节）**：可直接使用 [AutoDL 社区镜像](https://www.autodl.art/i/datawhalechina/how-agentic/how-agentic-lab-v1.0.1)，已预置 CPU/API 环境、第 5、8、9 章 GPU 环境及共用资源包，开机与使用步骤见[AutoDL 环境说明](deployment/autodl/README.md)。AMD Radeon Cloud（W7900D 48GB 容器 + 每日免费 Token Factory 在线模型）注册、积分兑换与公共模板使用流程见[AMD 算力支持](deployment/amd/README.md)。
-- **社区学习工具**：由社区贡献者维护的免配环境可视化辅助工具。打开[在线交互演示](https://liu567may.github.io/How-Agentic-Companion/)，无需运行代码即可在浏览器中逐步回放智能体执行过程，同步对照每一步的数据与源码，项目地址见[配套仓库](https://github.com/Liu567MAY/How-Agentic-Companion)。
 
 ### PDF 版本下载
 
@@ -96,10 +96,6 @@
 - 如果你想介绍自己的论文工作、分享方法复现，或开辟尚未覆盖的新研究方向，欢迎直接提交[内容共创提案](https://github.com/datawhalechina/how-agentic/issues/new?template=03-co-creation.yml)，一起把下篇做得更丰富！
 
 具体投稿约定与参与方式见[下篇导读](docs/zh/part02/introduction.md)与[贡献指南](CONTRIBUTING.md)。
-
-### 🌍 多语言贡献 · Translations
-
-- 🇹🇷 **土耳其语（Türkçe）**：[翻译中](https://github.com/datawhalechina/how-agentic/issues/15)
 
 ### 特别感谢
 
