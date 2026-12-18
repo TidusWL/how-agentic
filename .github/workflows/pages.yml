@@ -2,7 +2,7 @@ name: Project CI & Deploy
 on:
   push:
     branches: [main]
-    paths: ['README.md', 'README_EN.md', 'docs/**', 'code/**', 'deployment/**', 'tools/**', 'site.json', '.github/workflows/pages.yml']
+    paths: ['README.md', 'README_EN.md', 'index.html', 'docs/**', 'code/**', 'deployment/**', 'tools/**', 'site.json', '.github/workflows/pages.yml']
   workflow_dispatch:
     inputs:
       deploy:
