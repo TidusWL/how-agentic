@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三章学习笔记 · 理解上下文</title>
+<style>
+  :root{
+    --ink:#1f2d3d; --ink-2:#4a5b6d; --ink-3:#7b8b9a;
+    --bg:#f4f6f9; --card:#ffffff; --line:#e2e8f0;
+    --brand:#1e4d7b; --brand-2:#2b7ba8;
+    --c1:#2f6fb0; --c2:#7c5cbf; --c3:#159a9c; --c4:#c8811a;
+    --danger:#c0392b; --warnbg:#fff7ed; --warnline:#f5c98a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  .hero{background:linear-gradient(135deg,#163a5f 0%,#1e4d7b 55%,#2b7ba8 100%);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,.14)}
+  .hero::before{content:"";position:absolute;right:40px;bottom:-140px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.10)}
+  .badge{display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:.5px;margin-bottom:18px}
+  .hero h1{font-size:36px;font-weight:700;letter-spacing:.5px;margin-bottom:12px}
+  .hero .lead{font-size:17px;color:rgba(255,255,255,.9);max-width:780px}
+  .hero .lead b{color:#ffe08a;font-weight:600}
+
+  .flow{display:flex;align-items:stretch;gap:0;margin-top:34px;position:relative;z-index:2;flex-wrap:wrap}
+  .flow .node{flex:1;min-width:140px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:14px 12px;text-align:center;backdrop-filter:blur(2px)}
+  .flow .node .num{font-size:11px;opacity:.75;letter-spacing:1px}
+  .flow .node .ttl{font-size:15px;font-weight:600;margin-top:4px}
+  .flow .node .sub{font-size:12px;opacity:.8;margin-top:2px}
+  .flow .arrow{display:flex;align-items:center;justify-content:center;width:26px;color:#ffe08a;font-size:18px;flex:0 0 26px}
+
+  section{padding:46px 0 6px}
+  h2.sec{font-size:23px;font-weight:700;color:var(--brand);display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  h2.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:var(--brand-2)}
+  .sec-desc{color:var(--ink-2);font-size:14px;margin:0 0 22px 15px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:0 2px 10px rgba(30,77,123,.05);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--brand-2))}
+  .card .head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .card .icon{width:42px;height:42px;border-radius:10px;background:color-mix(in srgb,var(--accent) 12%,#fff);display:flex;align-items:center;justify-content:center;flex:0 0 42px}
+  .card .icon svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .card .name{font-size:17px;font-weight:700;color:var(--accent)}
+  .card .var{font-size:12px;color:var(--ink-3);margin-top:1px}
+  .card .point{font-size:14px;color:var(--ink);font-weight:500;margin-bottom:10px}
+  .card .kv{font-size:13px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+  .card .kv b{color:var(--ink);font-weight:600}
+  .chip{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);margin:0 6px 6px 0}
+  .card .links{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px}
+  .card .links a{display:inline-flex;align-items:center;gap:3px;color:var(--accent);text-decoration:none;border:1px solid color-mix(in srgb,var(--accent) 35%,#fff);border-radius:6px;padding:3px 9px;margin:0 6px 6px 0;transition:background .15s}
+  .card .links a:hover{background:color-mix(in srgb,var(--accent) 10%,#fff)}
+  .card .links .lbl{color:var(--ink-3);margin-right:4px}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:0 2px 10px rgba(30,77,123,.05)}
+  .panel svg{width:100%;height:auto;display:block}
+  .cap{font-size:12px;color:var(--ink-3);text-align:center;margin-top:10px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+
+  .bounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .bound{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:18px 20px}
+  .bound .t{font-size:15px;font-weight:700;color:#9a5b12;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .bound .t .mk{width:22px;height:22px;border-radius:50%;background:#f6d9a8;color:#9a5b12;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .bound p{font-size:13px;color:#6b4b22}
+
+  .quote{background:var(--brand);color:#fff;border-radius:var(--radius);padding:30px 34px;position:relative}
+  .quote::before{content:"";position:absolute;left:16px;top:14px;width:2px;bottom:14px;background:rgba(255,255,255,.35)}
+  .quote p{font-size:15px;line-height:1.9;color:rgba(255,255,255,.94);margin-bottom:12px}
+  .quote .hi{color:#ffe08a;font-weight:700}
+
+  footer{margin-top:48px;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  @media print{
+    body{background:#fff}
+    .hero{background:#1e4d7b !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,.panel,.bound,.quote{break-inside:avoid;box-shadow:none}
+    section{padding-top:26px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">第 3 章 · 理解上下文 · 学习总结</span>
+    <h1>上下文如何被组装、约束与复用</h1>
+    <p class="lead">模型每次只看得到你组装出来的那份输入。<b>状态怎么留、正文怎么切、预算怎么卡、前缀怎么复用</b>，决定了它能"记得"什么、花多少 token、算得多快。</p>
+
+    <div class="flow">
+      <div class="node"><div class="num">01</div><div class="ttl">分词编码</div><div class="sub">文本 → token</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">02</div><div class="ttl">状态与压缩</div><div class="sub">预算内组装</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">03</div><div class="ttl">KV 复用</div><div class="sub">单句内省算</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">04</div><div class="ttl">前缀缓存</div><div class="sub">跨请求命中</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2 class="sec">四个实验 · 一条链路</h2>
+    <p class="sec-desc">从文本编码到跨请求缓存，每项实验只盯住上下文链路上的一环。</p>
+    <div class="grid">
+
+      <article class="card" style="--accent:var(--c1)">
+        <div class="head">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <div><div class="name">3-1 文本长度与 token 长度</div><div class="var">观察：分词器编码</div></div>
+        </div>
+        <div class="point">语义相等不等于编码相等；模板开销是独立于正文的一层。</div>
+        <span class="chip">Qwen3 / SmolLM2</span><span class="chip">12 条样本</span><span class="chip">三层计数</span>
+        <div class="kv"><b>关键：</b>JSON 格式化让 Qwen3 正文 20→33 token、SmolLM2 32→44；消息模板另加 12 / 30 token。</div>
+        <div class="links"><span class="lbl">产物：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter03/3-1_tokenization/runs/20261221T081629_6474c867/experience.html" target="_blank" rel="noopener">experience.html ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter03/3-1_tokenization/runs/20261221T081629_6474c867/summary.csv" target="_blank" rel="noopener">summary.csv ↗</a>
+        </div>
+      </article>
+
+      <article class="card" style="--accent:var(--c2)">
+        <div class="head">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2V5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <div><div class="name">3-2 多轮行程中的压缩与恢复</div><div class="var">观察：输入预算</div></div>
+        </div>
+        <div class="point">确认过的要求进状态，长正文归档后按需回读，窄预算下也不丢约束。</div>
+        <span class="chip">TaskState</span><span class="chip">ContextBuilder</span><span class="chip">read_archive</span>
+        <div class="kv"><b>关键：</b>28000 与 8000 两种预算都保留了"3 公里上限"和"16:00 前返回"，被压缩的是行程正文。</div>
+        <div class="links"><span class="lbl">产物：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter03/3-2_context_recovery/runs/20261221-174813-3b0802/experience.html" target="_blank" rel="noopener">experience.html ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter03/3-2_context_recovery/runs/20261221-174813-3b0802/comparison.json" target="_blank" rel="noopener">comparison.json ↗</a>
+        </div>
+      </article>
+
+      <article class="card" style="--accent:var(--c3)">
+        <div class="head">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="11" width="12" height="5" rx="1.5"/><rect x="3" y="18" width="7" height="3" rx="1"/></svg></div>
+          <div><div class="name">3-3 KV 复用是否保持结果</div><div class="var">观察：单句内缓存</div></div>
+        </div>
+        <div class="point">复用已算过的 K/V 只省计算，不改变下一个 token 的分布。</div>
+        <span class="chip">108 位置</span><span class="chip">49152 维 logits</span><span class="chip">top-1 一致</span>
+        <div class="kv"><b>关键：</b>108/108 在容差内、top-1 全一致，最大绝对误差 3.96e-05；历史前缀 108/108 保留。</div>
+        <div class="links"><span class="lbl">产物：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter03/3-3_kv_reuse/runs/20261222T064637_0c82d9e2/experience.html" target="_blank" rel="noopener">experience.html ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter03/3-3_kv_reuse/runs/20261222T064637_0c82d9e2/verification.json" target="_blank" rel="noopener">verification.json ↗</a>
+        </div>
+      </article>
+
+      <article class="card" style="--accent:var(--c4)">
+        <div class="head">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M17 15l3 2-3 2"/></svg></div>
+          <div><div class="name">3-4 共同前缀与实际缓存命中</div><div class="var">观察：跨请求缓存</div></div>
+        </div>
+        <div class="point">变化字段放末尾才能保住前缀；命中量只认服务端计量，不靠客户端推算冒充。</div>
+        <span class="chip">4 组 16 次</span><span class="chip">cached_tokens</span><span class="chip">内容前缀隔离</span>
+        <div class="kv"><b>关键：</b>重复请求命中 1280 token；变化字段在前命中 0、在后仍命中 1280；回答 16/16 正确。</div>
+        <div class="links"><span class="lbl">产物：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter03/3-4_prefix_cache/runs/20261222T075452_71a58237/experience.html" target="_blank" rel="noopener">experience.html ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter03/3-4_prefix_cache/runs/20261222T075452_71a58237/measurements.json" target="_blank" rel="noopener">measurements.json ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">上下文是组装出来的</h2>
+    <p class="sec-desc">每轮调用前重新挑选，不是把全部历史原样堆进去。</p>
+    <div class="panel">
+      <svg viewBox="0 0 960 300" role="img" aria-label="上下文组装流水线示意图">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#2b7ba8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <rect x="30" y="30" width="230" height="66" rx="10" fill="#eef5fb" stroke="#b9d6ea"/>
+        <text x="145" y="54" fill="#163a5f" font-size="15" font-weight="700" text-anchor="middle">系统指令 + TaskState</text>
+        <text x="145" y="78" fill="#4a5b6d" font-size="12" text-anchor="middle">已确认要求：3 公里 / 16:00 前返回</text>
+
+        <rect x="30" y="116" width="230" height="66" rx="10" fill="#f3eefb" stroke="#d4c2eb"/>
+        <text x="145" y="140" fill="#4c3277" font-size="15" font-weight="700" text-anchor="middle">长正文 → 归档队列</text>
+        <text x="145" y="164" fill="#4a5b6d" font-size="12" text-anchor="middle">compact 压缩，read_archive 按需回读</text>
+
+        <rect x="30" y="202" width="230" height="66" rx="10" fill="#eaf7f1" stroke="#b7e2cd"/>
+        <text x="145" y="226" fill="#1c6b48" font-size="15" font-weight="700" text-anchor="middle">最新输入</text>
+        <text x="145" y="250" fill="#4a5b6d" font-size="12" text-anchor="middle">本轮用户要求与必要对话</text>
+
+        <line x1="262" y1="63" x2="360" y2="140" stroke="#2b7ba8" stroke-width="1.8" marker-end="url(#ar)"/>
+        <line x1="262" y1="149" x2="360" y2="149" stroke="#2b7ba8" stroke-width="1.8" marker-end="url(#ar)"/>
+        <line x1="262" y1="235" x2="360" y2="158" stroke="#2b7ba8" stroke-width="1.8" marker-end="url(#ar)"/>
+
+        <rect x="364" y="90" width="220" height="118" rx="12" fill="#fff8ec" stroke="#f0d8a8"/>
+        <text x="474" y="122" fill="#9a5b12" font-size="16" font-weight="700" text-anchor="middle">ContextBuilder.build</text>
+        <text x="474" y="150" fill="#6b4b22" font-size="12" text-anchor="middle">按输入预算筛选、排序、拼接</text>
+        <text x="474" y="174" fill="#6b4b22" font-size="12" text-anchor="middle">28000 / 8000 两档对照</text>
+
+        <line x1="586" y1="149" x2="672" y2="149" stroke="#2b7ba8" stroke-width="1.8" marker-end="url(#ar)"/>
+
+        <rect x="676" y="96" width="254" height="106" rx="12" fill="#163a5f"/>
+        <text x="803" y="130" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">实际发给模型的输入</text>
+        <text x="803" y="158" fill="rgba(255,255,255,.85)" font-size="12" text-anchor="middle">分词后撞上上下文约束</text>
+        <text x="803" y="180" fill="#ffe08a" font-size="12" text-anchor="middle">token 是硬成本</text>
+      </svg>
+      <div class="cap">图 1　状态、正文与最新输入分层管理；窄预算压的是正文，不是已确认的要求。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">前缀位置如何改变命中</h2>
+    <p class="sec-desc">实验 3-4 的真实服务端计量：四组各四次请求，变化字段 A→B→C→D（重复组恒为 A）。</p>
+    <div class="panel">
+      <svg viewBox="0 0 960 330" role="img" aria-label="变化字段在前与在后的缓存命中对比">
+        <line x1="150" y1="40" x2="150" y2="270" stroke="#c9d5e0" stroke-width="1.5"/>
+        <line x1="150" y1="270" x2="920" y2="270" stroke="#c9d5e0" stroke-width="1.5"/>
+        <text x="82" y="70" fill="#7b8b9a" font-size="12">1280</text>
+        <text x="92" y="270" fill="#7b8b9a" font-size="12">0</text>
+        <line x1="150" y1="65" x2="920" y2="65" stroke="#e6edf3" stroke-dasharray="4 4"/>
+        <line x1="150" y1="167" x2="920" y2="167" stroke="#e6edf3" stroke-dasharray="4 4"/>
+
+        <text x="270" y="300" fill="#4a5b6d" font-size="13" text-anchor="middle">位置 0</text>
+        <text x="430" y="300" fill="#4a5b6d" font-size="13" text-anchor="middle">位置 1</text>
+        <text x="590" y="300" fill="#4a5b6d" font-size="13" text-anchor="middle">位置 2</text>
+        <text x="750" y="300" fill="#4a5b6d" font-size="13" text-anchor="middle">位置 3</text>
+        <text x="905" y="300" fill="#4a5b6d" font-size="13" text-anchor="middle">位置 4</text>
+
+        <text x="535" y="42" fill="#c8811a" font-size="15" font-weight="700" text-anchor="middle">变化字段在后（稳定资料在前）· 改变组</text>
+        <rect x="222" y="253" width="96" height="17" rx="3" fill="#e8b96b"/>
+        <rect x="382" y="65" width="96" height="205" rx="3" fill="#c8811a"/>
+        <rect x="542" y="65" width="96" height="205" rx="3" fill="#c8811a"/>
+        <rect x="702" y="65" width="96" height="205" rx="3" fill="#c8811a"/>
+        <text x="430" y="58" fill="#9a5b12" font-size="12" text-anchor="middle">1280</text>
+        <text x="590" y="58" fill="#9a5b12" font-size="12" text-anchor="middle">1280</text>
+        <text x="750" y="58" fill="#9a5b12" font-size="12" text-anchor="middle">1280</text>
+
+        <text x="535" y="200" fill="#c0392b" font-size="15" font-weight="700" text-anchor="middle">变化字段在前 · 改变组（首次之后仍为 0）</text>
+        <rect x="222" y="253" width="96" height="17" rx="3" fill="#e6a29b" opacity=".9"/>
+        <rect x="382" y="253" width="96" height="17" rx="3" fill="#c0392b" opacity=".85"/>
+        <rect x="542" y="253" width="96" height="17" rx="3" fill="#c0392b" opacity=".85"/>
+        <rect x="702" y="253" width="96" height="17" rx="3" fill="#c0392b" opacity=".85"/>
+
+        <text x="880" y="252" fill="#7b8b9a" font-size="11" text-anchor="middle">命中 token</text>
+      </svg>
+      <div class="cap">图 2　同一份语料、同样的标记序列，只因标记位置不同：在后持续命中 1280，在前始终 0。数值来自服务端 cached_tokens 字段。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">三个容易记混的边界</h2>
+    <p class="sec-desc">这些地方"看起来一样"，实际含义差很远。</p>
+    <div class="bounds">
+      <div class="bound"><div class="t"><span class="mk">1</span>码点数 ≠ token 数</div><p>中文、代码、JSON 的映射随分词器而变；消息模板的固定增量也不能一律归给角色标记。</p></div>
+      <div class="bound"><div class="t"><span class="mk">2</span>压缩 ≠ 遗忘</div><p>窄预算没有丢掉确认要求，靠的是状态单独维护、正文归档后按需回读；但回读本身也要占预算。</p></div>
+      <div class="bound"><div class="t"><span class="mk">3</span>服务端命中 ≠ 客户端前缀</div><p>3-4 的命中来自 cached_tokens；客户端按 UTF-8 字节算的前缀只作对照，单位不同不可换算。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">学习体会</h2>
+    <div class="quote">
+      <p>通过第三章的学习，我理解了上下文是一条<span class="hi">从输入组装到缓存复用的完整链路</span>：先由 TaskState 维护系统状态与已确认要求，把长正文放进归档队列；ContextBuilder 按预算把状态、最新输入和回读片段组装成实际请求；分词器决定这段文本最终切成多少 token，直接撞上上下文约束。</p>
+      <p>压缩与回读让有限预算内保留关键状态；到了模型内部，KV 缓存复用已算过的历史，而跨请求的前缀缓存则取决于<span class="hi">变化字段放在哪里</span>。3-3 证明复用不改变计算结果，3-4 证明前缀位置能左右真实命中量。</p>
+      <p>最重要的体会是——<span class="hi">上下文不是"把所有历史都塞进去"，而是"在预算内只放当前真正需要、且能被正确编码与复用的那部分"</span>。token 是硬约束，缓存是加速器，状态是记忆的锚点；三者分开设计、分别核验，才能既省成本又不丢要求。</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>第三章 · 理解上下文　|　四项实验分别检验分词、压缩恢复、KV 复用与前缀缓存</span>
+    <span>配套：第三章学习笔记.md</span>
+  </footer>
+
+</main>
+</body>
+</html>
