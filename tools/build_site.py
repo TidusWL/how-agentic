@@ -68,7 +68,11 @@ def build_learning_notes():
     notes = SITE / 'notes'
     notes.mkdir(exist_ok=True)
     shutil.copy2(home, notes / 'index.html')
-    for rel in ('code/chapter02/第二章学习笔记.html', 'code/chapter02/第二章学习笔记.md'):
+    note_files = (
+        'code/chapter02/第二章学习笔记.html', 'code/chapter02/第二章学习笔记.md',
+        'code/chapter03/第三章学习笔记.html', 'code/chapter03/第三章学习笔记.md',
+    )
+    for rel in note_files:
         source = ROOT / rel
         if source.exists():
             destination = notes / rel
