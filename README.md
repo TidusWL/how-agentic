@@ -10,7 +10,7 @@
   <img src="https://visitor-badge.laobi.icu/badge?page_id=datawhalechina.how-agentic&left_color=%23555&right_color=%23007ec6" alt="访问计数 · Visitors">
 </div>
 
-> 📒 **个人学习笔记导航（fork 维护）**：[打开学习成果首页](./index.html) · [第 2 章：工具与执行](./code/chapter02/第二章学习笔记.html)
+> 📒 **个人学习笔记导航（fork 维护）**：[打开学习成果首页](./index.html) · [第 2 章：工具与执行](./code/chapter02/第二章学习笔记.html) · [第 3 章：理解上下文](./code/chapter03/第三章学习笔记.html)
 
 ## 🎯 项目介绍
 

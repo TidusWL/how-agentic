@@ -72,7 +72,7 @@
     <p>按章节沉淀《从零开始设计智能体》的学习笔记、实验产出与对照证据。点击章节卡片进入对应笔记页，后续章节完成后在此追加。</p>
     <div class="meta">
       <span>仓库：TidusWL/how-agentic</span>
-      <span>已完成：<a href="#ch2">第 2 章 · 工具与执行</a></span>
+      <span>已完成：<a href="#ch2">第 2 章 · 工具与执行</a> · <a href="#ch3">第 3 章 · 理解上下文</a></span>
       <span>持续更新中</span>
     </div>
   </div>
@@ -111,10 +111,29 @@
       </div>
     </article>
 
-    <article class="chapter soon">
+    <article class="chapter done" id="ch3">
       <div class="top">
-        <div><div class="no">CHAPTER 03</div><h3>上下文与记忆</h3><div class="sub">待学习后补充笔记与实验证据。</div></div>
-        <span class="status wait">○ 待学习</span>
+        <div>
+          <div class="no">CHAPTER 03</div>
+          <h3>理解上下文</h3>
+          <div class="sub">从分词编码与输入预算，到状态压缩回读，再到 KV 复用与跨请求前缀缓存——理解模型每次究竟看到什么、花多少 token、算得多快。</div>
+        </div>
+        <span class="status ok">● 已完成</span>
+      </div>
+      <div class="tags">
+        <span class="tag">分词编码</span><span class="tag">token 预算</span><span class="tag">状态压缩</span>
+        <span class="tag">归档回读</span><span class="tag">KV 复用</span><span class="tag">前缀缓存</span>
+      </div>
+      <div class="entry">
+        <a class="btn primary" href="./code/chapter03/第三章学习笔记.html" target="_blank" rel="noopener">打开图文笔记 ↗</a>
+        <a class="btn ghost" href="./code/chapter03/第三章学习笔记.md" target="_blank" rel="noopener">Markdown 版 ↗</a>
+      </div>
+      <div class="evidence">
+        <strong>实验证据：</strong>
+        <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter03/3-1_tokenization/runs/20261221T081629_6474c867/experience.html" target="_blank" rel="noopener">3-1 experience ↗</a>
+        <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter03/3-2_context_recovery/runs/20261221-174813-3b0802/experience.html" target="_blank" rel="noopener">3-2 experience ↗</a>
+        <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter03/3-3_kv_reuse/runs/20261222T064637_0c82d9e2/experience.html" target="_blank" rel="noopener">3-3 experience ↗</a>
+        <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter03/3-4_prefix_cache/runs/20261222T075452_71a58237/measurements.json" target="_blank" rel="noopener">3-4 测量数据 ↗</a>
       </div>
     </article>
 
@@ -140,7 +159,7 @@
 
   <footer>
     <span>本页为个人学习导航，与上游项目文档相互独立。</span>
-    <span>当前进度：第 2 章完成 · 持续更新</span>
+    <span>当前进度：第 2、3 章完成 · 持续更新</span>
   </footer>
 
 </main>
