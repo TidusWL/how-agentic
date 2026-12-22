@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "positions": 108,
+  "vocabulary_logits_per_position": 49152,
+  "within_tolerance": 108,
+  "top1_equal": 108,
+  "maximum_absolute_error": 3.9577484130859375e-05,
+  "historical_prefix_preserved": 108,
+  "checks": [
+    "frozen_sources",
+    "asset_hashes",
+    "all_saved_logits",
+    "prescribed_token_path",
+    "positions_and_masks",
+    "cache_dimensions",
+    "cache_logical_bytes",
+    "reported_prefix_hashes",
+    "complete_condition_coverage"
+  ],
+  "scope": "Saved-vector and record audit; model weights checked at execution, hardware timing not independently reproduced"
+}
