@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "origin": "Original synthetic teaching texts; no user data or model-generated answers.",
+  "samples": [
+    {
+      "id": "zh_base",
+      "category": "Chinese",
+      "text": "智能体根据观察选择下一步行动。"
+    },
+    {
+      "id": "zh_reworded",
+      "category": "Chinese",
+      "text": "智能体依据观察决定接下来采取什么行动。"
+    },
+    {
+      "id": "en_base",
+      "category": "English",
+      "text": "An agent chooses its next action from observations."
+    },
+    {
+      "id": "en_reworded",
+      "category": "English",
+      "text": "Observations inform an agent's choice of the next action."
+    },
+    {
+      "id": "code_compact",
+      "category": "Python",
+      "text": "def add(x,y):\n return x+y\n"
+    },
+    {
+      "id": "code_formatted",
+      "category": "Python",
+      "text": "def add(x, y):\n    return x + y\n"
+    },
+    {
+      "id": "json_compact",
+      "category": "JSON",
+      "text": "{\"task\":\"检索\",\"limit\":3,\"done\":false}"
+    },
+    {
+      "id": "json_pretty",
+      "category": "JSON",
+      "text": "{\n  \"task\": \"检索\",\n  \"limit\": 3,\n  \"done\": false\n}"
+    },
+    {
+      "id": "json_reordered",
+      "category": "JSON",
+      "text": "{\"done\":false,\"limit\":3,\"task\":\"检索\"}"
+    },
+    {
+      "id": "unicode_nfc",
+      "category": "Unicode",
+      "text": "café"
+    },
+    {
+      "id": "unicode_nfd",
+      "category": "Unicode",
+      "text": "café"
+    },
+    {
+      "id": "empty",
+      "category": "Boundary",
+      "text": ""
+    }
+  ],
+  "pairs": [
+    {
+      "left": "zh_base",
+      "right": "zh_reworded",
+      "relation": "author_intended_paraphrase"
+    },
+    {
+      "left": "en_base",
+      "right": "en_reworded",
+      "relation": "author_intended_paraphrase"
+    },
+    {
+      "left": "code_compact",
+      "right": "code_formatted",
+      "relation": "python_ast_equal"
+    },
+    {
+      "left": "json_compact",
+      "right": "json_pretty",
+      "relation": "json_value_equal"
+    },
+    {
+      "left": "json_compact",
+      "right": "json_reordered",
+      "relation": "json_value_equal"
+    },
+    {
+      "left": "unicode_nfc",
+      "right": "unicode_nfd",
+      "relation": "unicode_nfc_equal"
+    }
+  ]
+}

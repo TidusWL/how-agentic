@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "origin": "Original synthetic teaching texts; no user data or model-generated answers.",
+  "samples": [
+    {
+      "id": "zh_base",
+      "category": "Chinese",
+      "text": "智能体读取记忆后生成回复。"
+    },
+    {
+      "id": "zh_reworded",
+      "category": "Chinese",
+      "text": "智能体在读取记忆后生成答复。"
+    },
+    {
+      "id": "en_base",
+      "category": "English",
+      "text": "A traveler checks the walking route."
+    },
+    {
+      "id": "en_reworded",
+      "category": "English",
+      "text": "The walking route is checked by the traveler."
+    },
+    {
+      "id": "code_compact",
+      "category": "Python",
+      "text": "def add(x,y):\n return x+y\n"
+    },
+    {
+      "id": "code_formatted",
+      "category": "Python",
+      "text": "def add(x, y):\n    return x + y\n"
+    },
+    {
+      "id": "json_compact",
+      "category": "JSON",
+      "text": "{\"city\":\"杭州\",\"days\":2,\"indoor\":true,\"tags\":[\"步行\",\"西湖\"]}"
+    },
+    {
+      "id": "json_pretty",
+      "category": "JSON",
+      "text": "{\n  \"city\": \"杭州\",\n  \"days\": 2,\n  \"indoor\": true,\n  \"tags\": [\"步行\", \"西湖\"]\n}"
+    },
+    {
+      "id": "json_reordered",
+      "category": "JSON",
+      "text": "{\"tags\":[\"步行\",\"西湖\"],\"indoor\":true,\"days\":2,\"city\":\"杭州\"}"
+    },
+    {
+      "id": "unicode_nfc",
+      "category": "Unicode",
+      "text": "café"
+    },
+    {
+      "id": "unicode_nfd",
+      "category": "Unicode",
+      "text": "café"
+    },
+    {
+      "id": "empty",
+      "category": "Boundary",
+      "text": ""
+    }
+  ],
+  "pairs": [
+    {
+      "left": "zh_base",
+      "right": "zh_reworded",
+      "relation": "author_intended_paraphrase"
+    },
+    {
+      "left": "en_base",
+      "right": "en_reworded",
+      "relation": "author_intended_paraphrase"
+    },
+    {
+      "left": "code_compact",
+      "right": "code_formatted",
+      "relation": "python_ast_equal"
+    },
+    {
+      "left": "json_compact",
+      "right": "json_pretty",
+      "relation": "json_value_equal"
+    },
+    {
+      "left": "json_compact",
+      "right": "json_reordered",
+      "relation": "json_value_equal"
+    },
+    {
+      "left": "unicode_nfc",
+      "right": "unicode_nfd",
+      "relation": "unicode_nfc_equal"
+    }
+  ]
+}
