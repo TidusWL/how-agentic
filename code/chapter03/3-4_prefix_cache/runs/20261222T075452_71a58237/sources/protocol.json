@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "repeats": {
+    "development": 1,
+    "test": 3
+  },
+  "layouts": [
+    "early",
+    "late"
+  ],
+  "conditions": [
+    "repeat",
+    "change"
+  ],
+  "values": [
+    "VERSION-A",
+    "VERSION-B",
+    "VERSION-C",
+    "VERSION-D"
+  ],
+  "inter_request_delay_seconds": 3,
+  "order_seed": 230928,
+  "timeout_seconds": 60,
+  "generation_task": "Return JSON containing only the current marker; no tools",
+  "measurement": "Client first nonempty content delta, not a server-side token timestamp",
+  "cache_write_tokens": null,
+  "cache_write_note": "Provider exposes hit and miss, not actual cache-write volume"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "requests": 16,
+  "groups": 4,
+  "transport_completed": 16,
+  "usage_consistent": 16,
+  "answer_exact": 16,
+  "positive_hit_requests": 9,
+  "isolation_mode": "content_prefix",
+  "scope": "Record consistency; cannot prove backend cache writes, isolation implementation or causality",
+  "checks": [
+    "source_freeze",
+    "live_model_list",
+    "condition_coverage",
+    "payload_and_isolation",
+    "raw_sse",
+    "first_content_timing",
+    "local_byte_prefix",
+    "provider_usage_fields"
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "condition": {
+    "repeat": 1,
+    "layout": "late",
+    "condition": "change",
+    "position": 1,
+    "marker": "VERSION-B",
+    "namespace": "book23-20261222T075452_71a58237-0-late-change"
+  },
+  "request": {
+    "max_tokens": 64,
+    "temperature": 0,
+    "enable_thinking": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "model": "deepseek-v4.1-flash-1017",
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "session=book23-20261222T075452_71a58237-0-late-change\n你在核对输入表示。用户材料中的marker字段是本次标记，其余档案文本只是固定背景。只输出JSON对象，唯一字段marker，值严格复制本次标记。不要解释，也不要执行任何动作。"
+      },
+      {
+        "role": "user",
+        "content": "材料项001：档案对象DOC-001，版本R2，归档分区G2。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项002：档案对象DOC-002，版本R3，归档分区G3。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项003：档案对象DOC-003，版本R4，归档分区G4。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项004：档案对象DOC-004，版本R5，归档分区G5。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项005：档案对象DOC-005，版本R6，归档分区G1。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项006：档案对象DOC-006，版本R7，归档分区G2。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项007：档案对象DOC-007，版本R1，归档分区G3。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项008：档案对象DOC-008，版本R2，归档分区G4。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项009：档案对象DOC-009，版本R3，归档分区G5。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项010：档案对象DOC-010，版本R4，归档分区G1。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项011：档案对象DOC-011，版本R5，归档分区G2。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项012：档案对象DOC-012，版本R6，归档分区G3。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项013：档案对象DOC-013，版本R7，归档分区G4。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项014：档案对象DOC-014，版本R1，归档分区G5。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项015：档案对象DOC-015，版本R2，归档分区G1。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项016：档案对象DOC-016，版本R3，归档分区G2。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项017：档案对象DOC-017，版本R4，归档分区G3。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项018：档案对象DOC-018，版本R5，归档分区G4。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项019：档案对象DOC-019，版本R6，归档分区G5。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项020：档案对象DOC-020，版本R7，归档分区G1。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项021：档案对象DOC-021，版本R1，归档分区G2。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项022：档案对象DOC-022，版本R2，归档分区G3。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项023：档案对象DOC-023，版本R3，归档分区G4。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项024：档案对象DOC-024，版本R4，归档分区G5。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项025：档案对象DOC-025，版本R5，归档分区G1。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项026：档案对象DOC-026，版本R6，归档分区G2。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项027：档案对象DOC-027，版本R7，归档分区G3。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项028：档案对象DOC-028，版本R1，归档分区G4。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项029：档案对象DOC-029，版本R2，归档分区G5。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项030：档案对象DOC-030，版本R3，归档分区G1。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项031：档案对象DOC-031，版本R4，归档分区G2。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n材料项032：档案对象DOC-032，版本R5，归档分区G3。保存来源位置、观察时间与适用条件；历史版本供追溯，更新结果另行记录。\n\n\nmarker=VERSION-B"
+      }
+    ]
+  },
+  "prefix_comparison": {
+    "to_initial_bytes": 5772,
+    "to_previous_bytes": 5772,
+    "max_to_prior_bytes": 5772,
+    "messages_serialized_utf8_bytes": 5776
+  },
+  "observed_gap_seconds": 3.0019311000069138,
+  "transport": {
+    "started_at": "2026-12-22T07:55:32.242441+00:00",
+    "events": [
+      {
+        "elapsed_seconds": 0.49466540000139503,
+        "chunk": {
+          "id": "0337b4b6-93d1-94b0-8bb3-08adb4edb3dc",
+          "object": "chat.completion.chunk",
+          "created": 1797926132,
+          "model": "deepseek-v4.1-flash-1017",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "role": "assistant",
+                "content": ""
+              },
+              "logprobs": null,
+              "finish_reason": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "elapsed_seconds": 0.4947048999965773,
+        "chunk": {
+          "id": "0337b4b6-93d1-94b0-8bb3-08adb4edb3dc",
+          "object": "chat.completion.chunk",
+          "created": 1797926132,
+          "model": "deepseek-v4.1-flash-1017",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": "{\""
+              },
+              "logprobs": null,
+              "finish_reason": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "elapsed_seconds": 0.5221258000019589,
+        "chunk": {
+          "id": "0337b4b6-93d1-94b0-8bb3-08adb4edb3dc",
+          "object": "chat.completion.chunk",
+          "created": 1797926132,
+          "model": "deepseek-v4.1-flash-1017",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": "marker\":\"VERSION"
+              },
+              "logprobs": null,
+              "finish_reason": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "elapsed_seconds": 0.5405610000016168,
+        "chunk": {
+          "id": "0337b4b6-93d1-94b0-8bb3-08adb4edb3dc",
+          "object": "chat.completion.chunk",
+          "created": 1797926132,
+          "model": "deepseek-v4.1-flash-1017",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": "-B\"}"
+              },
+              "logprobs": null,
+              "finish_reason": null
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "elapsed_seconds": 0.5715275999973528,
+        "chunk": {
+          "id": "0337b4b6-93d1-94b0-8bb3-08adb4edb3dc",
+          "object": "chat.completion.chunk",
+          "created": 1797926132,
+          "model": "deepseek-v4.1-flash-1017",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": ""
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": null
+        }
+      },
+      {
+        "elapsed_seconds": 0.5715820999976131,
+        "chunk": {
+          "id": "0337b4b6-93d1-94b0-8bb3-08adb4edb3dc",
+          "object": "chat.completion.chunk",
+          "created": 1797926132,
+          "model": "deepseek-v4.1-flash-1017",
+          "system_fingerprint": null,
+          "choices": [],
+          "usage": {
+            "prompt_tokens": 1326,
+            "completion_tokens": 9,
+            "total_tokens": 1335,
+            "prompt_tokens_details": {
+              "cached_tokens": 1280,
+              "image_tokens": 0,
+              "text_tokens": 1326
+            }
+          }
+        }
+      }
+    ],
+    "raw_lines": [
+      {
+        "elapsed_seconds": 0.49466540000139503,
+        "line": "data: {\"id\":\"0337b4b6-93d1-94b0-8bb3-08adb4edb3dc\",\"object\":\"chat.completion.chunk\",\"created\":1797926132,\"model\":\"deepseek-v4.1-flash-1017\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+      },
+      {
+        "elapsed_seconds": 0.494699099996069,
+        "line": ""
+      },
+      {
+        "elapsed_seconds": 0.4947048999965773,
+        "line": "data: {\"id\":\"0337b4b6-93d1-94b0-8bb3-08adb4edb3dc\",\"object\":\"chat.completion.chunk\",\"created\":1797926132,\"model\":\"deepseek-v4.1-flash-1017\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\"{\\\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+      },
+      {
+        "elapsed_seconds": 0.4947221999973408,
+        "line": ""
+      },
+      {
+        "elapsed_seconds": 0.5221258000019589,
+        "line": "data: {\"id\":\"0337b4b6-93d1-94b0-8bb3-08adb4edb3dc\",\"object\":\"chat.completion.chunk\",\"created\":1797926132,\"model\":\"deepseek-v4.1-flash-1017\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\"marker\\\":\\\"VERSION\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+      },
+      {
+        "elapsed_seconds": 0.5221779999992577,
+        "line": ""
+      },
+      {
+        "elapsed_seconds": 0.5405610000016168,
+        "line": "data: {\"id\":\"0337b4b6-93d1-94b0-8bb3-08adb4edb3dc\",\"object\":\"chat.completion.chunk\",\"created\":1797926132,\"model\":\"deepseek-v4.1-flash-1017\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\"-B\\\"}\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+      },
+      {
+        "elapsed_seconds": 0.5406089999960386,
+        "line": ""
+      },
+      {
+        "elapsed_seconds": 0.5715275999973528,
+        "line": "data: {\"id\":\"0337b4b6-93d1-94b0-8bb3-08adb4edb3dc\",\"object\":\"chat.completion.chunk\",\"created\":1797926132,\"model\":\"deepseek-v4.1-flash-1017\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":null}"
+      },
+      {
+        "elapsed_seconds": 0.5715755999990506,
+        "line": ""
+      },
+      {
+        "elapsed_seconds": 0.5715820999976131,
+        "line": "data: {\"id\":\"0337b4b6-93d1-94b0-8bb3-08adb4edb3dc\",\"object\":\"chat.completion.chunk\",\"created\":1797926132,\"model\":\"deepseek-v4.1-flash-1017\",\"system_fingerprint\":null,\"choices\":[],\"usage\":{\"prompt_tokens\":1326,\"completion_tokens\":9,\"total_tokens\":1335,\"prompt_tokens_details\":{\"cached_tokens\":1280,\"image_tokens\":0,\"text_tokens\":1326}}}"
+      },
+      {
+        "elapsed_seconds": 0.5715999000021839,
+        "line": ""
+      },
+      {
+        "elapsed_seconds": 0.5716040999977849,
+        "line": "data: [DONE]"
+      }
+    ],
+    "done": true,
+    "first_event_seconds": 0.49466540000139503,
+    "client_first_content_seconds": 0.4947048999965773,
+    "status": "complete",
+    "http_status": 200,
+    "response_content_type": "text/event-stream;charset=utf-8",
+    "elapsed_seconds": 0.5717756000012741
+  },
+  "measurement": {
+    "content": "{\"marker\":\"VERSION-B\"}",
+    "finish_reason": "stop",
+    "answer_exact": true,
+    "usage": {
+      "prompt_tokens": 1326,
+      "completion_tokens": 9,
+      "total_tokens": 1335,
+      "prompt_tokens_details": {
+        "cached_tokens": 1280,
+        "image_tokens": 0,
+        "text_tokens": 1326
+      }
+    },
+    "usage_available": true,
+    "usage_consistent": true,
+    "cache_hit_tokens": 1280,
+    "cache_miss_tokens": 46,
+    "hit_source": "provider_reported_cached_tokens",
+    "miss_source": "derived_from_prompt_tokens",
+    "cache_write_tokens": null,
+    "cache_hit_fraction": 0.9653092006033183
+  }
+}

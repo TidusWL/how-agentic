@@ -1,0 +1,15 @@
+{
+  "provider": "DashScope / 百炼 OpenAI 兼容模式",
+  "chat_endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "models_endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/models",
+  "request_options": {
+    "max_tokens": 64,
+    "temperature": 0,
+    "enable_thinking": false,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "notes": "百炼兼容 Chat Completions。缓存命中读 usage.prompt_tokens_details.cached_tokens（属于 prompt_tokens 的一部分），接口不提供 miss 字段；无 per-request user_id 隔离，因此 cache_isolation_field 置空，改用消息内容前缀分组。",
+  "cache_isolation_field": null
+}
