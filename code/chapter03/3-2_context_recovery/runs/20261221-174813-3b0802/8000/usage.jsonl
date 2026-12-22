@@ -1,0 +1,3 @@
+{"prompt_tokens": 1451, "total_tokens": 1536, "completion_tokens": 85, "prompt_tokens_details": {"cached_tokens": 1280, "text_tokens": 1451}, "completion_tokens_details": {"reasoning_tokens": 31}}
+{"prompt_tokens": 4154, "total_tokens": 5111, "completion_tokens": 957, "prompt_tokens_details": {"cached_tokens": 1280, "text_tokens": 4154}, "completion_tokens_details": {"reasoning_tokens": 657}}
+{"prompt_tokens": 5890, "total_tokens": 6268, "completion_tokens": 378, "prompt_tokens_details": {"cached_tokens": 4096, "text_tokens": 5890}, "completion_tokens_details": {"reasoning_tokens": 266}}
