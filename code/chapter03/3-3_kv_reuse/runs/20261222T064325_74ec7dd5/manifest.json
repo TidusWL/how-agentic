@@ -1,0 +1,123 @@
+{
+  "run_id": "20261222T064325_74ec7dd5",
+  "created_at": "2026-12-22T06:43:25.125494+00:00",
+  "model_profile": "smollm2-135m",
+  "model": {
+    "repo_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "files": [
+      "config.json",
+      "generation_config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "special_tokens_map.json",
+      "README.md",
+      "model.safetensors"
+    ],
+    "weight_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+    "description": "Small pretrained Llama-family GQA model; pinned mechanism check, not an agent-capability baseline"
+  },
+  "split": "development",
+  "sources": {
+    "experiment.py": "d28f8794ca014f25875628812c15ef88c2ed6d862338fd04e5a75b7d2010b47d",
+    "verify_run.py": "965efc42040dc3d2d970e148b70ab4ff19683c473fec879693cef36a0c655d4b",
+    "assets.py": "ebcc1083d152ac6114fe804f03ef46be08a01e05d5f54c318840d063d6889af5",
+    "models.json": "d60dfa00fb317ad397218d6109a845899699f4ba94e791737b901b31f4c0dec9",
+    "protocol.json": "813b1b5758ae346e3c2a9c35c0a9c164e85907ca5197e2b6a6d221d96b8bf7e0",
+    "cases.json": "234c8a1e509506541c60cdf11e7749bf02b1b642a93a5ca05892cc1d1fa0e20c",
+    "asset_manifest.json": "ae62f6062a9696f19cbcb7d55f610461613f33c3607988b90cd75912f6a4674b",
+    "modeling_llama.py": "0108c9ddea94cadf55de878eb0e78bba0a8cf26349b3253f6d2f0c63d1805dd0",
+    "cache_utils.py": "136b3d85b4496b6c4d614a676bdfd4f32e926b88eafe9a88c7cf1e173e8390b5"
+  },
+  "status": "complete",
+  "environment": {
+    "python": "3.13.9",
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "processor": "Intel64 Family 6 Model 85 Stepping 4, GenuineIntel",
+    "packages": {
+      "torch": "2.14.1+cpu",
+      "transformers": "5.18.0",
+      "numpy": "2.5.3",
+      "tokenizers": "0.23.2",
+      "safetensors": "0.8.0",
+      "psutil": "7.1.3"
+    },
+    "threads": 4,
+    "interop_threads": 1,
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "deterministic_algorithms": true
+  },
+  "model_config": {
+    "transformers_version": "5.18.0",
+    "architectures": [
+      "LlamaForCausalLM"
+    ],
+    "output_hidden_states": false,
+    "return_dict": true,
+    "dtype": "float32",
+    "chunk_size_feed_forward": 0,
+    "is_encoder_decoder": false,
+    "id2label": {
+      "0": "LABEL_0",
+      "1": "LABEL_1"
+    },
+    "label2id": {
+      "LABEL_0": 0,
+      "LABEL_1": 1
+    },
+    "problem_type": null,
+    "vocab_size": 49152,
+    "hidden_size": 576,
+    "intermediate_size": 1536,
+    "num_hidden_layers": 30,
+    "num_attention_heads": 9,
+    "num_key_value_heads": 3,
+    "hidden_act": "silu",
+    "max_position_embeddings": 8192,
+    "initializer_range": 0.041666666666666664,
+    "rms_norm_eps": 1e-05,
+    "use_cache": true,
+    "pad_token_id": 2,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "pretraining_tp": 1,
+    "tie_word_embeddings": true,
+    "rope_parameters": {
+      "rope_theta": 100000,
+      "rope_type": "default"
+    },
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "mlp_bias": false,
+    "head_dim": 64,
+    "_name_or_path": "D:\\how-agentic-main\\code\\chapter03\\3-3_kv_reuse\\assets\\smollm2-135m\\12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "is_llama_config": true,
+    "model_type": "llama",
+    "rope_interleaved": false,
+    "transformers.js_config": {
+      "kv_cache_dtype": {
+        "q4f16": "float16",
+        "fp16": "float16"
+      }
+    },
+    "output_attentions": false
+  },
+  "model_training": false,
+  "actual_attention_implementation": "eager",
+  "actual_parameter_dtypes": [
+    "torch.float32"
+  ],
+  "actual_parameter_devices": [
+    "cpu"
+  ],
+  "tokenizer_bos_token_id": 1,
+  "parameter_logical_bytes": 538060032,
+  "scope": "One pinned pretrained model; prescribed token path; local compute consistency, not model quality or production latency",
+  "completed_at": "2026-12-22T06:43:29.468311+00:00",
+  "artifacts": {
+    "inputs.json": "fa619cb703a2b6813d3930a68ec87477612f88066f9b1a604f4eb8b741a335da",
+    "measurements.json": "fe24d991440131fbb6b937d7d8ac1d3806b075b48bd85cefd95e0319cd0c9856",
+    "logits.npz": "18f3e25533d3d10e4d608fef8b2888745f757cc0895f1276ca64746d5b5693ab"
+  }
+}

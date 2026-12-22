@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "device": "cpu",
+  "dtype": "float32",
+  "attention_implementation": "eager",
+  "intraop_threads": 4,
+  "interop_threads": 1,
+  "seed": 240928,
+  "continuation_steps": 8,
+  "repeats": {
+    "development": 1,
+    "test": 3
+  },
+  "atol": 0.0001,
+  "rtol": 1e-05,
+  "comparison": "Every vocabulary logit at the last processed position under the same prescribed token path",
+  "cache": "DynamicCache; no quantization, eviction, offload, padding, or sliding window",
+  "timing": "Forward call only; CPU synchronous; no loading, allocation of inputs, hashing or artifact serialization",
+  "logits_to_keep": 1
+}

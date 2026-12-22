@@ -1,0 +1,31 @@
+{
+  "development": [
+    {
+      "id": "dev",
+      "prefix_tokens": 64,
+      "text": "A record contains an object identifier and a version. The next step depends on a verified observation. "
+    }
+  ],
+  "test": [
+    {
+      "id": "short16",
+      "prefix_tokens": 16,
+      "text": "A library stores books in numbered sections. Each record preserves its source and revision. "
+    },
+    {
+      "id": "medium64",
+      "prefix_tokens": 64,
+      "text": "Context is the information provided for the current decision. Stored records can be retrieved when a task needs earlier evidence. "
+    },
+    {
+      "id": "long128",
+      "prefix_tokens": 128,
+      "text": "A tool request describes an intended action. The runtime executes the request and returns observations. The next decision uses those observations. "
+    },
+    {
+      "id": "long256",
+      "prefix_tokens": 256,
+      "text": "A task may keep a stable instruction while updating current observations. A record identifier links a statement to its source. Evidence and conclusions serve different roles. "
+    }
+  ]
+}
