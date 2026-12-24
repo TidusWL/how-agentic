@@ -1,0 +1,2 @@
+{"prompt_tokens": 2165, "completion_tokens": 185, "total_tokens": 2350, "prompt_tokens_details": {"cached_tokens": 1472, "image_tokens": 0, "text_tokens": 2165}, "completion_tokens_details": {"reasoning_tokens": 98, "text_tokens": 86}}
+{"prompt_tokens": 2451, "completion_tokens": 195, "total_tokens": 2646, "prompt_tokens_details": {"cached_tokens": 2112, "image_tokens": 0, "text_tokens": 2451}, "completion_tokens_details": {"reasoning_tokens": 0, "text_tokens": 194}}
