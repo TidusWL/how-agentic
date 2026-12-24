@@ -1,0 +1,25 @@
+{
+  "downloaded_at": "2026-12-01T13:33:59.182833+00:00",
+  "documents": [
+    {
+      "file": "hangzhou.md",
+      "title": "杭州",
+      "revision": 226986,
+      "url": "https://zh.wikivoyage.org/w/index.php?oldid=226986",
+      "authors": "https://zh.wikivoyage.org/wiki/%E6%9D%AD%E5%B7%9E?action=history",
+      "license": "CC-BY-SA-4.0",
+      "characters": 10133,
+      "sha256": "8ab4a1cddd88eaa801af4d48c36e4b336e58877c562cbf59329c976745456699"
+    },
+    {
+      "file": "suzhou.md",
+      "title": "苏州",
+      "revision": 227155,
+      "url": "https://zh.wikivoyage.org/w/index.php?oldid=227155",
+      "authors": "https://zh.wikivoyage.org/wiki/%E8%8B%8F%E5%B7%9E?action=history",
+      "license": "CC-BY-SA-4.0",
+      "characters": 7417,
+      "sha256": "03dd632169720171c40edbdd107b09d0743ec881f6474eedd3f0d228de05805a"
+    }
+  ]
+}
