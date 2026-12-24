@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第四章学习笔记 · 知识与记忆</title>
+<style>
+  :root{
+    --ink:#1f2d3d; --ink-2:#4a5b6d; --ink-3:#7b8b9a;
+    --bg:#f4f6f9; --card:#ffffff; --line:#e2e8f0;
+    --brand:#1e4d7b; --brand-2:#2b7ba8;
+    --c1:#2f6fb0; --c2:#159a9c; --c3:#7c5cbf; --c4:#c8811a;
+    --warnbg:#fff7ed; --warnline:#f5c98a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  .hero{background:linear-gradient(135deg,#163a5f 0%,#1e4d7b 55%,#2b7ba8 100%);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,.14)}
+  .hero::before{content:"";position:absolute;right:40px;bottom:-140px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.10)}
+  .badge{display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:.5px;margin-bottom:18px}
+  .hero h1{font-size:36px;font-weight:700;letter-spacing:.5px;margin-bottom:12px}
+  .hero .lead{font-size:17px;color:rgba(255,255,255,.9);max-width:800px}
+  .hero .lead b{color:#ffe08a;font-weight:600}
+
+  .flow{display:flex;align-items:stretch;gap:0;margin-top:34px;position:relative;z-index:2;flex-wrap:wrap}
+  .flow .node{flex:1;min-width:140px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:14px 12px;text-align:center;backdrop-filter:blur(2px)}
+  .flow .node .num{font-size:11px;opacity:.75;letter-spacing:1px}
+  .flow .node .ttl{font-size:15px;font-weight:600;margin-top:4px}
+  .flow .node .sub{font-size:12px;opacity:.8;margin-top:2px}
+  .flow .arrow{display:flex;align-items:center;justify-content:center;width:26px;color:#ffe08a;font-size:18px;flex:0 0 26px}
+
+  section{padding:46px 0 6px}
+  h2.sec{font-size:23px;font-weight:700;color:var(--brand);display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  h2.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:var(--brand-2)}
+  .sec-desc{color:var(--ink-2);font-size:14px;margin:0 0 22px 15px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:0 2px 10px rgba(30,77,123,.05);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--brand-2))}
+  .card .head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .card .icon{width:42px;height:42px;border-radius:10px;background:color-mix(in srgb,var(--accent) 12%,#fff);display:flex;align-items:center;justify-content:center;flex:0 0 42px}
+  .card .icon svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .card .name{font-size:17px;font-weight:700;color:var(--accent)}
+  .card .var{font-size:12px;color:var(--ink-3);margin-top:1px}
+  .card .point{font-size:14px;color:var(--ink);font-weight:500;margin-bottom:10px}
+  .card .kv{font-size:13px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+  .card .kv b{color:var(--ink);font-weight:600}
+  .chip{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);margin:0 6px 6px 0}
+  .card .links{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px}
+  .card .links a{display:inline-flex;align-items:center;gap:3px;color:var(--accent);text-decoration:none;border:1px solid color-mix(in srgb,var(--accent) 35%,#fff);border-radius:6px;padding:3px 9px;margin:0 6px 6px 0;transition:background .15s}
+  .card .links a:hover{background:color-mix(in srgb,var(--accent) 10%,#fff)}
+  .card .links .lbl{color:var(--ink-3);margin-right:4px}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:0 2px 10px rgba(30,77,123,.05);margin-bottom:18px}
+  .panel svg{width:100%;height:auto;display:block}
+  .cap{font-size:12px;color:var(--ink-3);text-align:center;margin-top:10px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:13.5px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef4f9;color:var(--brand);font-weight:700;font-size:13px}
+  tr:last-child td{border-bottom:none}
+  td b{color:var(--ink)}
+  .note{font-size:13px;color:var(--ink-2);margin-top:10px}
+
+  .bounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .bound{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:18px 20px}
+  .bound .t{font-size:15px;font-weight:700;color:#9a5b12;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .bound .t .mk{width:22px;height:22px;border-radius:50%;background:#f6d9a8;color:#9a5b12;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .bound p{font-size:13px;color:#6b4b22}
+
+  .quote{background:var(--brand);color:#fff;border-radius:var(--radius);padding:30px 34px;position:relative}
+  .quote::before{content:"";position:absolute;left:16px;top:14px;width:2px;bottom:14px;background:rgba(255,255,255,.35)}
+  .quote p{font-size:15px;line-height:1.9;color:rgba(255,255,255,.94);margin-bottom:12px}
+  .quote .hi{color:#ffe08a;font-weight:700}
+  .tip{background:#eef6f3;border:1px solid #c6e3d8;border-radius:12px;padding:16px 20px;font-size:13px;color:#1c5c48}
+  .tip code{background:#d9efe7;border-radius:4px;padding:1px 6px;font-family:ui-monospace,Consolas,monospace}
+
+  footer{margin-top:48px;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @media print{
+    body{background:#fff}
+    .hero{background:#1e4d7b !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,.panel,.bound,.quote,.tip,table{break-inside:avoid;box-shadow:none}
+    section{padding-top:26px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">第 4 章 · 知识与记忆 · 学习总结</span>
+    <h1>外部知识与持久记忆如何共同支撑行动</h1>
+    <p class="lead">外部知识回答"资料里有什么"，持久记忆回答"这个人是谁、要什么"。<b>检索决定找回哪些原文，确认制决定写入哪些偏好，上下文把它们组装成同一份输入。</b></p>
+
+    <div class="flow">
+      <div class="node"><div class="num">01</div><div class="ttl">读取与切片</div><div class="sub">指南 → 片段</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">02</div><div class="ttl">检索与排序</div><div class="sub">词项 / 语义 / 融合 / 重排</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">03</div><div class="ttl">有据回答</div><div class="sub">引用出处 · 缺口说未知</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">04</div><div class="ttl">确认与撤回</div><div class="sub">逐项 y · 版本追加</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">05</div><div class="ttl">上下文协调</div><div class="sub">影响下一次推荐</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2 class="sec">三个实验与验证证据</h2>
+    <p class="sec-desc">同一批杭州、苏州旅行指南快照，同一套工具登记与行动循环；先单独评估检索，再看端到端问答，最后看跨会话记忆。</p>
+    <div class="grid">
+
+      <article class="card" style="--accent:var(--c1)">
+        <div class="head">
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/><path d="M8 11h6M11 8v6"/></svg></div>
+          <div><div class="name">4-1 不同说法能否找到同一份资料</div><div class="var">检索排序 · 本地 CPU · 无需生成模型 API</div></div>
+        </div>
+        <div class="point">同一问题的两种问法，对比词项、语义、融合与重排各自召回了哪些原文片段。</div>
+        <span class="chip">BM25 双字切词</span><span class="chip">向量余弦</span><span class="chip">RRF 融合</span><span class="chip">CrossEncoder 重排</span>
+        <div class="kv"><b>关键观测：</b>自然问法「茶叶怎么种出来」下 BM25 前三名完全漏掉龙井村种茶段，向量检索把它排第 1（0.6184）；运河问题中向量第 3 名召回「广济桥跨京杭大运河」。</div>
+        <div class="links"><span class="lbl">证据：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter04/4-1_semantic_retrieval/runs/20261224-140154-090f8d/experience.html" target="_blank" rel="noopener">四模式 experience ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter04/4-1_semantic_retrieval/runs/20261224-140154-090f8d/result.json" target="_blank" rel="noopener">result.json ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter04/4-1_semantic_retrieval/runs/20261224-143312-bc2809/experience.html" target="_blank" rel="noopener">运河问题 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" style="--accent:var(--c2)">
+        <div class="head">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+          <div><div class="name">4-2 让回答有据可查</div><div class="var">端到端问答 · 检索排序切换对照</div></div>
+        </div>
+        <div class="point">三道题目分别检验易混淆信息、跨段落综合，以及资料根本没有的实时信息。</div>
+        <span class="chip">自主检索</span><span class="chip">来源回读</span><span class="chip">版本哈希</span><span class="chip">如实说未知</span>
+        <div class="kv"><b>关键观测：</b><code>east_station</code> 重排版 8 条证据、2 次回读，写全 6/19 号线；<code>missing_live_status</code> 直接答"不能确认"，不把"预留至少 20 分钟"改写成排队时长；<code>canal_history</code> 核对只引杭州材料。</div>
+        <div class="links"><span class="lbl">证据：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter04/travel_assistant/runs/rag-20261224-153754-629157/experience.html" target="_blank" rel="noopener">east_station 重排 ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter04/travel_assistant/runs/rag-20261224-153754-629157/transcript.json" target="_blank" rel="noopener">transcript ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter04/travel_assistant/runs/rag-20261224-145720-438501/experience.html" target="_blank" rel="noopener">词项基线 ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter04/travel_assistant/runs/rag-20261224-152940-149762/experience.html" target="_blank" rel="noopener">信息缺口 ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter04/travel_assistant/runs/rag-20261224-155457-6b0180/experience.html" target="_blank" rel="noopener">大运河综合 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" style="--accent:var(--c3)">
+        <div class="head">
+          <div class="icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></div>
+          <div><div class="name">4-3 记忆怎样影响下一次建议</div><div class="var">SQLite 持久记忆 · 九轮完整闭环</div></div>
+        </div>
+        <div class="point">告知偏好并逐项确认 → 新会话验证 → 修订兴趣与步行上限 → 撤回 → 拒绝误存他人偏好。</div>
+        <span class="chip">候选确认制</span><span class="chip">revision 版本链</span><span class="chip">范围隔离</span><span class="chip">撤回 value=None</span>
+        <div class="kv"><b>关键观测：</b>turn-01 确认兴趣「茶文化」+ 3 公里（rev1）；turn-03 改为「历史建筑」（rev2）、turn-05 改 2 公里（rev2）、turn-07 撤回步行上限（rev3）；turn-08 确认上限已无记录而兴趣仍在，turn-09 未保存朋友"十公里"。</div>
+        <div class="links"><span class="lbl">证据：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter04/travel_assistant/runs/memory-20261224-173234-5e23e6/experience.html" target="_blank" rel="noopener">九轮闭环 experience ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter04/travel_assistant/runs/memory-20261224-173234-5e23e6/transcript.json" target="_blank" rel="noopener">transcript.json ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">知识库与记忆：双轨汇入同一个上下文</h2>
+    <p class="sec-desc">两者性质、权限与生命周期完全不同，但在每次调用模型前由同一个 ContextBuilder 组装成一份输入。</p>
+    <div class="panel">
+      <svg viewBox="0 0 680 360" role="img" aria-label="知识库与记忆双轨汇入上下文组装器示意图">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5d7f9e"/></marker>
+        </defs>
+        <rect x="16" y="28" width="205" height="126" rx="12" fill="#eaf3fb" stroke="#9dc2e0"/>
+        <text x="118" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="#1e4d7b">外部知识库（只读·共享）</text>
+        <text x="118" y="78" text-anchor="middle" font-size="12" fill="#4a5b6d">本地 Markdown 旅行指南</text>
+        <text x="118" y="100" text-anchor="middle" font-size="12" fill="#4a5b6d">documents → chunks → search</text>
+        <text x="118" y="122" text-anchor="middle" font-size="12" fill="#4a5b6d">→ read_source（版本哈希+区间）</text>
+        <text x="118" y="142" text-anchor="middle" font-size="11" fill="#2f6fb0">搜索词与回读次数由模型自主决定</text>
+
+        <rect x="16" y="204" width="205" height="126" rx="12" fill="#f2ecfb" stroke="#c3b0e4"/>
+        <text x="118" y="229" text-anchor="middle" font-size="14" font-weight="700" fill="#5b3fa0">持久记忆（可写·按范围隔离）</text>
+        <text x="118" y="254" text-anchor="middle" font-size="12" fill="#4a5b6d">SQLite · user_id + task_id</text>
+        <text x="118" y="276" text-anchor="middle" font-size="12" fill="#4a5b6d">propose → 用户 y → confirm</text>
+        <text x="118" y="298" text-anchor="middle" font-size="12" fill="#4a5b6d">current(at) · 撤回 value=None</text>
+        <text x="118" y="318" text-anchor="middle" font-size="11" fill="#7c5cbf">模型无写库权限</text>
+
+        <path d="M221 91 L296 160" stroke="#5d7f9e" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+        <path d="M221 267 L296 198" stroke="#5d7f9e" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+        <rect x="304" y="124" width="164" height="110" rx="12" fill="#ffffff" stroke="#2b7ba8" stroke-width="2"/>
+        <text x="386" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#1e4d7b">ContextBuilder</text>
+        <text x="386" y="176" text-anchor="middle" font-size="12" fill="#4a5b6d">TaskState（含已确认偏好）</text>
+        <text x="386" y="197" text-anchor="middle" font-size="12" fill="#4a5b6d">最新对话 + 归档回读</text>
+        <text x="386" y="218" text-anchor="middle" font-size="11" fill="#7b8b9a">预算内组装 · 刷新旧工具视图</text>
+
+        <path d="M468 179 L520 179" stroke="#5d7f9e" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+        <rect x="528" y="124" width="136" height="110" rx="12" fill="#eef6f3" stroke="#8ac8b3" stroke-width="2"/>
+        <text x="596" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#1c6b48">有据且合偏好</text>
+        <text x="596" y="178" text-anchor="middle" font-size="12" fill="#4a5b6d">引用原文位置</text>
+        <text x="596" y="199" text-anchor="middle" font-size="12" fill="#4a5b6d">查不到说未知</text>
+        <text x="596" y="220" text-anchor="middle" font-size="12" fill="#4a5b6d">无依据不承诺</text>
+
+        <text x="340" y="336" text-anchor="middle" font-size="12" fill="#7b8b9a">build_with_memory 把有效偏好（含撤回标记）写入 TaskState，本轮临时覆盖不回写长期库，并改写历史 read_memory 结果</text>
+      </svg>
+      <div class="cap">图 1 · 外部知识与持久记忆的职责分离与上下文汇合</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">检索四模式与分数边界</h2>
+    <p class="sec-desc">语义检索就是向量检索——语义是目标、向量是手段；真正的四分法是下面这四种。</p>
+    <table>
+      <tr><th style="width:110px">模式</th><th>机制</th><th>特点与边界</th></tr>
+      <tr><td><b>lexical</b></td><td>BM25，中文相邻双字切词，字面词项匹配；无共同词项不进候选</td><td>对规范名称、专有词敏感；换日常说法容易漏召回</td></tr>
+      <tr><td><b>dense</b></td><td>句向量余弦相似度（即语义检索）</td><td>贴近自然问法意图；措辞不重合也能找回语义相关段落</td></tr>
+      <tr><td><b>hybrid</b></td><td>RRF 按名次融合两路：<code>1/(k+rank)</code></td><td>取共识、免于比较 BM25 分与余弦相似度两种量纲；稳健但不保证更准</td></tr>
+      <tr><td><b>rerank</b></td><td>CrossEncoder 把 <code>(query, 片段)</code> 联合编码逐对精排</td><td>区分度最高，但<b>只在候选集内重排</b>，补不回上游漏召回的内容</td></tr>
+    </table>
+    <p class="note">四种分数（BM25 <code>score</code>、<code>dense_score</code>、<code>fusion_score</code>、<code>rerank_score</code>）量纲完全不同，只能在同一模式内部比较高低；两次 <code>east_station</code> 的回答差异也不能全部归因于排序算法，因为模型自主构造查询词与回读次数。</p>
+  </section>
+
+  <section>
+    <h2 class="sec">记忆版本链：修改与撤回都是追加</h2>
+    <p class="sec-desc">来自 4-3 完整九轮闭环的真实记录；每一行都是一次用户逐项确认后写入的新 revision，旧记录不删除。</p>
+    <div class="panel">
+      <svg viewBox="0 0 680 260" role="img" aria-label="4-3 偏好记忆版本链示意图">
+        <line x1="40" y1="130" x2="640" y2="130" stroke="#c3b0e4" stroke-width="3"/>
+        <circle cx="80" cy="130" r="9" fill="#7c5cbf"/>
+        <circle cx="270" cy="130" r="9" fill="#7c5cbf"/>
+        <circle cx="460" cy="130" r="9" fill="#7c5cbf"/>
+        <circle cx="610" cy="130" r="9" fill="#c8811a"/>
+
+        <rect x="20" y="24" width="150" height="82" rx="10" fill="#f2ecfb" stroke="#c3b0e4"/>
+        <text x="95" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#5b3fa0">turn-01 · rev1</text>
+        <text x="95" y="68" text-anchor="middle" font-size="11.5" fill="#4a5b6d">兴趣：茶文化</text>
+        <text x="95" y="88" text-anchor="middle" font-size="11.5" fill="#4a5b6d">步行上限：3 公里</text>
+        <line x1="80" y1="106" x2="80" y2="121" stroke="#c3b0e4" stroke-width="2"/>
+
+        <rect x="195" y="148" width="150" height="84" rx="10" fill="#f2ecfb" stroke="#c3b0e4"/>
+        <text x="270" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#5b3fa0">turn-03 · rev2</text>
+        <text x="270" y="192" text-anchor="middle" font-size="11.5" fill="#4a5b6d">兴趣 → 历史建筑</text>
+        <text x="270" y="212" text-anchor="middle" font-size="11.5" fill="#4a5b6d">步行仍为 3 公里</text>
+        <line x1="270" y1="139" x2="270" y2="148" stroke="#c3b0e4" stroke-width="2"/>
+
+        <rect x="385" y="24" width="150" height="82" rx="10" fill="#f2ecfb" stroke="#c3b0e4"/>
+        <text x="460" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#5b3fa0">turn-05 · rev2</text>
+        <text x="460" y="68" text-anchor="middle" font-size="11.5" fill="#4a5b6d">步行上限 → 2 公里</text>
+        <text x="460" y="88" text-anchor="middle" font-size="11.5" fill="#4a5b6d">兴趣仍为历史建筑</text>
+        <line x1="460" y1="106" x2="460" y2="121" stroke="#c3b0e4" stroke-width="2"/>
+
+        <rect x="535" y="148" width="130" height="84" rx="10" fill="#fff7ed" stroke="#f5c98a"/>
+        <text x="600" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#9a5b12">turn-07 · rev3</text>
+        <text x="600" y="192" text-anchor="middle" font-size="11.5" fill="#6b4b22">撤回步行上限</text>
+        <text x="600" y="212" text-anchor="middle" font-size="11.5" fill="#6b4b22">value = null</text>
+        <line x1="610" y1="139" x2="610" y2="148" stroke="#f5c98a" stroke-width="2"/>
+
+        <text x="340" y="252" text-anchor="middle" font-size="11.5" fill="#7b8b9a">current() 先按 valid_from / valid_until 与 revision 选最新版本，再过滤 null；旧值不会重新浮现</text>
+      </svg>
+      <div class="cap">图 2 · 4-3 实测偏好版本链（turn-08 验证上限已退出、兴趣仍在；turn-09 未误存朋友偏好）</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">三个容易记混的边界</h2>
+    <div class="bounds">
+      <div class="bound"><div class="t"><span class="mk">1</span>语义检索 ≠ 与向量检索并列</div><p>语义是目标、向量是手段，二者是同一机制。真正的对照是词项检索（BM25）与语义检索（向量），再加上 RRF 融合与 CrossEncoder 重排。</p></div>
+      <div class="bound"><div class="t"><span class="mk">2</span>口头"记住了" ≠ 已保存</div><p>模型只能调用 propose_memory 提出候选，quote 必须逐字来自本轮用户消息；只有用户逐项输 y 后由宿主 confirm() 落库才算写入。</p></div>
+      <div class="bound"><div class="t"><span class="mk">3</span>撤回 ≠ 删除，按时间选版本 ≠ 历史补录</div><p>撤回是写 value=None 的新版本，旧记录保留；valid_from/valid_until 与 current(at) 是按时刻选有效版本，并不能从旧聊天或他人陈述补录偏好。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">学习体会</h2>
+    <div class="quote">
+      <p>通过第四章的学习，我理解了智能体如何把<span class="hi">外部知识</span>与<span class="hi">个人记忆</span>分开维护、再统一接入上下文。知识库提供可核查的客观依据，经读取、切片、检索排序与出处回读形成"有据回答"；记忆以逐项确认的方式沉淀稳定偏好，通过版本追加、有效期筛选与撤回机制跨会话生效；两者在 ContextBuilder 汇合，使推荐既贴合用户又不脱离原文。</p>
+      <p>最重要的体会是——<span class="hi">有据可查与有据可改是同一条原则：查不到的就如实说未知，没确认的就如实不写入。</span></p>
+    </div>
+    <p style="margin-top:16px" class="tip"><b>本地模型运行说明：</b>检索模型已按固定 commit 下载到 <code>4-1_semantic_retrieval/assets/</code>，绝对路径写入 <code>travel_assistant/config.toml</code> 的 <code>[retrieval]</code> 段，四项实验命令均无需联网，也不必再传 <code>--embedding-path</code> / <code>--reranker-path</code>。建议先设置 <code>$env:HF_HUB_OFFLINE = "1"</code> 防呆。</p>
+  </section>
+
+  <footer>
+    <span>本页为个人学习总结，证据均来自本地真实运行记录。</span>
+    <span>返回 <a href="../../index.html" style="color:var(--brand-2)">学习成果首页</a> · 第 2、3、4 章完成</span>
+  </footer>
+
+</main>
+</body>
+</html>
