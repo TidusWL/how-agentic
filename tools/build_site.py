@@ -72,6 +72,7 @@ def build_learning_notes():
         'code/chapter02/第二章学习笔记.html', 'code/chapter02/第二章学习笔记.md',
         'code/chapter03/第三章学习笔记.html', 'code/chapter03/第三章学习笔记.md',
         'code/chapter04/第四章学习笔记.html', 'code/chapter04/第四章学习笔记.md',
+        'code/chapter05/第五章学习笔记.html', 'code/chapter05/第五章学习笔记.md',
     )
     for rel in note_files:
         source = ROOT / rel
