@@ -1,0 +1,37 @@
+{
+  "backend": "rule",
+  "model": "literal_rules",
+  "adapter": null,
+  "fewshot": false,
+  "split": "dev",
+  "rollout": false,
+  "conversations": 16,
+  "turns": 80,
+  "passed": 40,
+  "all_turns_passed": 0,
+  "by_stage": {
+    "0": {
+      "passed": 0,
+      "total": 16
+    },
+    "1": {
+      "passed": 8,
+      "total": 16
+    },
+    "2": {
+      "passed": 0,
+      "total": 16
+    },
+    "3": {
+      "passed": 16,
+      "total": 16
+    },
+    "4": {
+      "passed": 16,
+      "total": 16
+    }
+  },
+  "seconds": 0.04255032539367676,
+  "data_sha256": "97cd55ed1cb9f14978a4f5c8964830f8b5306acbca37c89b661e806de60ca0bc",
+  "warning": "受控模板对话；自动语义检查较窄，须人工检查误判。单步模式使用正确前序记忆，不等于连续运行成绩。"
+}
