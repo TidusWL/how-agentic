@@ -1,0 +1,130 @@
+{
+  "label": "retrieved",
+  "status": "completed",
+  "usage": {
+    "prompt_tokens": 1001,
+    "completion_tokens": 105,
+    "total_tokens": 1106
+  },
+  "observation": {
+    "selected_ids": [
+      "D1:33",
+      "D4:3",
+      "D13:9",
+      "D19:9",
+      "D20:8",
+      "D20:10",
+      "D20:11",
+      "D20:12",
+      "D23:8",
+      "D23:9",
+      "D23:10",
+      "D24:12",
+      "D28:25",
+      "D28:26",
+      "D29:2"
+    ],
+    "input_token_estimate": 1008,
+    "selection": {
+      "ranking": [
+        {
+          "id": "D23:9",
+          "score": 14.179283555040106
+        },
+        {
+          "id": "D23:8",
+          "score": 9.07909045360902
+        },
+        {
+          "id": "D13:9",
+          "score": 7.1410980445636865
+        },
+        {
+          "id": "D23:10",
+          "score": 6.077515387576476
+        },
+        {
+          "id": "D24:12",
+          "score": 4.852131934273618
+        },
+        {
+          "id": "D20:10",
+          "score": 4.496209997598963
+        },
+        {
+          "id": "D19:9",
+          "score": 3.9376747644236065
+        },
+        {
+          "id": "D20:11",
+          "score": 3.7879014921699787
+        },
+        {
+          "id": "D29:2",
+          "score": 3.5935428283070547
+        },
+        {
+          "id": "D20:8",
+          "score": 3.592895608839262
+        },
+        {
+          "id": "D1:33",
+          "score": 3.36700136287456
+        },
+        {
+          "id": "D28:25",
+          "score": 3.2965567951333568
+        },
+        {
+          "id": "D4:3",
+          "score": 3.29625463120207
+        },
+        {
+          "id": "D28:26",
+          "score": 3.2284197475793417
+        },
+        {
+          "id": "D20:12",
+          "score": 3.2181422962140984
+        }
+      ],
+      "input_token_estimate": 1008,
+      "instruction_question_tokens": 115,
+      "unused_estimated_tokens": 16,
+      "first_excluded": {
+        "id": "D5:13",
+        "estimated_tokens_if_added": 1041
+      },
+      "all_messages_fit": false
+    },
+    "coverage": {
+      "annotated_evidence_ids": [
+        "D23:10"
+      ],
+      "covered_ids": [
+        "D23:10"
+      ],
+      "recall": 1.0,
+      "complete": true
+    },
+    "assessment": {
+      "format_valid": true,
+      "bare_json": true,
+      "parsed": {
+        "answer": "Sennheiser",
+        "evidence": [
+          "D23:10"
+        ]
+      },
+      "abstained": false,
+      "unavailable_citations": [],
+      "lexical_f1": 1.0
+    }
+  },
+  "http_status": 200,
+  "content_type": "application/json",
+  "protocol": "json",
+  "finish_reason": "stop",
+  "content": "{\"answer\":\"Sennheiser\",\"evidence\":[\"D23:10\"]}",
+  "elapsed_seconds": 0.972
+}

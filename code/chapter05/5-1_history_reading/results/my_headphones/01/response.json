@@ -1,0 +1,146 @@
+{
+  "label": "recent",
+  "status": "completed",
+  "usage": {
+    "prompt_tokens": 1006,
+    "completion_tokens": 96,
+    "total_tokens": 1102
+  },
+  "observation": {
+    "selected_ids": [
+      "D31:7",
+      "D31:8",
+      "D31:9",
+      "D31:10",
+      "D31:11",
+      "D31:12",
+      "D31:13",
+      "D31:14",
+      "D31:15",
+      "D31:16",
+      "D31:17",
+      "D31:18",
+      "D31:19",
+      "D31:20",
+      "D31:21",
+      "D31:22",
+      "D31:23",
+      "D31:24",
+      "D31:25"
+    ],
+    "input_token_estimate": 1016,
+    "selection": {
+      "ranking": [
+        {
+          "id": "D31:25",
+          "score": null
+        },
+        {
+          "id": "D31:24",
+          "score": null
+        },
+        {
+          "id": "D31:23",
+          "score": null
+        },
+        {
+          "id": "D31:22",
+          "score": null
+        },
+        {
+          "id": "D31:21",
+          "score": null
+        },
+        {
+          "id": "D31:20",
+          "score": null
+        },
+        {
+          "id": "D31:19",
+          "score": null
+        },
+        {
+          "id": "D31:18",
+          "score": null
+        },
+        {
+          "id": "D31:17",
+          "score": null
+        },
+        {
+          "id": "D31:16",
+          "score": null
+        },
+        {
+          "id": "D31:15",
+          "score": null
+        },
+        {
+          "id": "D31:14",
+          "score": null
+        },
+        {
+          "id": "D31:13",
+          "score": null
+        },
+        {
+          "id": "D31:12",
+          "score": null
+        },
+        {
+          "id": "D31:11",
+          "score": null
+        },
+        {
+          "id": "D31:10",
+          "score": null
+        },
+        {
+          "id": "D31:9",
+          "score": null
+        },
+        {
+          "id": "D31:8",
+          "score": null
+        },
+        {
+          "id": "D31:7",
+          "score": null
+        }
+      ],
+      "input_token_estimate": 1016,
+      "instruction_question_tokens": 115,
+      "unused_estimated_tokens": 8,
+      "first_excluded": {
+        "id": "D31:6",
+        "estimated_tokens_if_added": 1062
+      },
+      "all_messages_fit": false
+    },
+    "coverage": {
+      "annotated_evidence_ids": [
+        "D23:10"
+      ],
+      "covered_ids": [],
+      "recall": 0.0,
+      "complete": false
+    },
+    "assessment": {
+      "format_valid": true,
+      "bare_json": true,
+      "parsed": {
+        "answer": null,
+        "evidence": []
+      },
+      "abstained": true,
+      "unavailable_citations": [],
+      "lexical_f1": 0.0
+    }
+  },
+  "http_status": 200,
+  "content_type": "application/json",
+  "protocol": "json",
+  "finish_reason": "stop",
+  "content": "{\"answer\":null,\"evidence\":[]}",
+  "elapsed_seconds": 1.318
+}
