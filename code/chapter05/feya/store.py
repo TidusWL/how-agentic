@@ -103,8 +103,29 @@ class Store:
 
     def proposals(self):
         rows=self.rows("SELECT * FROM proposals WHERE status='pending' ORDER BY created DESC")
-        for r in rows:r['data']=json.loads(r['data'])
+        for r in rows:
+            r['data']=json.loads(r['data'])
+            r['impact']=self.preview_impact(r['data'])
         return rows
+
+    def preview_impact(self, data):
+        """Read-only preview of the exact memory a pending candidate would replace.
+
+        Mirrors _write's matching rule (same key and scope, active only) without
+        writing anything, so the confirm UI can explain a revision before deciding.
+        """
+        key, scope = data.get('key'), data.get('scope')
+        temporal_managed=bool(self.rows(
+            'SELECT 1 FROM temporal_events WHERE key=? AND scope IN (?,?)',(key,'global',scope)))
+        previous=self.rows("SELECT * FROM memories WHERE key=? AND scope=? AND status='active'",(key,scope))
+        target=previous[0] if previous else None
+        unaffected=[r for r in self.active(scope) if r['key']!=key]
+        return {'is_revision':bool(target),
+                'target':{k:target[k] for k in ('id','key','title','value','kind','scope','event_time')} if target else None,
+                'old_status':'historical' if target and data.get('event_time','')<target['event_time'] else 'superseded',
+                'unaffected_count':len(unaffected),
+                'unaffected':[{'key':r['key'],'title':r['title']} for r in unaffected],
+                'temporal_managed':temporal_managed}
 
     @staticmethod
     def _write(db, data):
