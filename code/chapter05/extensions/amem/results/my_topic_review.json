@@ -1,0 +1,200 @@
+{
+  "api_calls": 0,
+  "construction_stages": [
+    {
+      "source_id": "D1:11",
+      "committed_notes": 1,
+      "evolution_count": 0,
+      "changes_to_old_notes": []
+    },
+    {
+      "source_id": "D1:12",
+      "committed_notes": 2,
+      "evolution_count": 1,
+      "changes_to_old_notes": [
+        {
+          "source_id": "D1:11",
+          "changed_fields": [
+            "context",
+            "tags"
+          ],
+          "indexed_text_unchanged": true,
+          "vector_row_unchanged": true
+        }
+      ]
+    },
+    {
+      "source_id": "D1:13",
+      "committed_notes": 3,
+      "evolution_count": 2,
+      "changes_to_old_notes": [
+        {
+          "source_id": "D1:11",
+          "changed_fields": [
+            "context",
+            "tags"
+          ],
+          "indexed_text_unchanged": true,
+          "vector_row_unchanged": true
+        },
+        {
+          "source_id": "D1:12",
+          "changed_fields": [
+            "context",
+            "tags"
+          ],
+          "indexed_text_unchanged": true,
+          "vector_row_unchanged": true
+        }
+      ]
+    },
+    {
+      "source_id": "D1:14",
+      "committed_notes": 4,
+      "evolution_count": 3,
+      "changes_to_old_notes": [
+        {
+          "source_id": "D1:11",
+          "changed_fields": [
+            "context",
+            "tags"
+          ],
+          "indexed_text_unchanged": true,
+          "vector_row_unchanged": true
+        },
+        {
+          "source_id": "D1:12",
+          "changed_fields": [
+            "context",
+            "tags"
+          ],
+          "indexed_text_unchanged": true,
+          "vector_row_unchanged": true
+        },
+        {
+          "source_id": "D1:13",
+          "changed_fields": [
+            "context",
+            "tags"
+          ],
+          "indexed_text_unchanged": true,
+          "vector_row_unchanged": true
+        }
+      ]
+    },
+    {
+      "source_id": "D1:15",
+      "committed_notes": 5,
+      "evolution_count": 4,
+      "changes_to_old_notes": [
+        {
+          "source_id": "D1:11",
+          "changed_fields": [
+            "context",
+            "tags"
+          ],
+          "indexed_text_unchanged": true,
+          "vector_row_unchanged": true
+        },
+        {
+          "source_id": "D1:12",
+          "changed_fields": [
+            "context",
+            "tags"
+          ],
+          "indexed_text_unchanged": true,
+          "vector_row_unchanged": true
+        },
+        {
+          "source_id": "D1:13",
+          "changed_fields": [
+            "context",
+            "tags"
+          ],
+          "indexed_text_unchanged": true,
+          "vector_row_unchanged": true
+        },
+        {
+          "source_id": "D1:14",
+          "changed_fields": [
+            "context",
+            "tags"
+          ],
+          "indexed_text_unchanged": true,
+          "vector_row_unchanged": true
+        }
+      ]
+    },
+    {
+      "source_id": "D1:16",
+      "committed_notes": 6,
+      "evolution_count": 5,
+      "changes_to_old_notes": [
+        {
+          "source_id": "D1:11",
+          "changed_fields": [
+            "context",
+            "tags"
+          ],
+          "indexed_text_unchanged": true,
+          "vector_row_unchanged": true
+        },
+        {
+          "source_id": "D1:12",
+          "changed_fields": [
+            "context",
+            "tags"
+          ],
+          "indexed_text_unchanged": true,
+          "vector_row_unchanged": true
+        },
+        {
+          "source_id": "D1:13",
+          "changed_fields": [
+            "context",
+            "tags"
+          ],
+          "indexed_text_unchanged": true,
+          "vector_row_unchanged": true
+        },
+        {
+          "source_id": "D1:14",
+          "changed_fields": [
+            "context",
+            "tags"
+          ],
+          "indexed_text_unchanged": true,
+          "vector_row_unchanged": true
+        },
+        {
+          "source_id": "D1:15",
+          "changed_fields": [
+            "context",
+            "tags"
+          ],
+          "indexed_text_unchanged": true,
+          "vector_row_unchanged": true
+        }
+      ]
+    }
+  ],
+  "question": "How does James plan to make his dog-sitting app unique?",
+  "query": "James, dog-sitting app, unique, differentiation, plan, make unique",
+  "retrieved_source_occurrences": {
+    "D1:11": 4,
+    "D1:12": 4,
+    "D1:13": 3,
+    "D1:14": 2,
+    "D1:15": 2,
+    "D1:16": 1
+  },
+  "reference": {
+    "answer": "By allowing users to customize their pup's preferences/needs",
+    "evidence": [
+      "D1:16"
+    ]
+  },
+  "actual_answer": null,
+  "qa_http_attempts": 2,
+  "scope": "Read existing real responses and checkpoints. No new answer or method ranking."
+}
