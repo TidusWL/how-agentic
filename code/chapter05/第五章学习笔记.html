@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第五章学习笔记 · 智能体记忆与用户画像</title>
+<style>
+  :root{
+    --ink:#1f2d3d; --ink-2:#4a5b6d; --ink-3:#7b8b9a;
+    --bg:#f4f6f9; --card:#ffffff; --line:#e2e8f0;
+    --brand:#1e4d7b; --brand-2:#2b7ba8;
+    --c1:#2f6fb0; --c2:#159a9c; --c3:#7c5cbf; --c4:#c8811a;
+    --warnbg:#fff7ed; --warnline:#f5c98a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  .hero{background:linear-gradient(135deg,#163a5f 0%,#1e4d7b 55%,#2b7ba8 100%);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,.14)}
+  .hero::before{content:"";position:absolute;right:40px;bottom:-140px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.10)}
+  .badge{display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:.5px;margin-bottom:18px}
+  .hero h1{font-size:36px;font-weight:700;letter-spacing:.5px;margin-bottom:12px}
+  .hero .lead{font-size:17px;color:rgba(255,255,255,.9);max-width:820px}
+  .hero .lead b{color:#ffe08a;font-weight:600}
+
+  .flow{display:flex;align-items:stretch;gap:0;margin-top:34px;position:relative;z-index:2;flex-wrap:wrap}
+  .flow .node{flex:1;min-width:130px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:14px 10px;text-align:center;backdrop-filter:blur(2px)}
+  .flow .node .num{font-size:11px;opacity:.75;letter-spacing:1px}
+  .flow .node .ttl{font-size:14px;font-weight:600;margin-top:4px}
+  .flow .node .sub{font-size:11px;opacity:.8;margin-top:2px}
+  .flow .arrow{display:flex;align-items:center;justify-content:center;width:22px;color:#ffe08a;font-size:16px;flex:0 0 22px}
+
+  section{padding:46px 0 6px}
+  h2.sec{font-size:23px;font-weight:700;color:var(--brand);display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  h2.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:var(--brand-2)}
+  .sec-desc{color:var(--ink-2);font-size:14px;margin:0 0 22px 15px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:0 2px 10px rgba(30,77,123,.05);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--brand-2))}
+  .card .head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .card .icon{width:42px;height:42px;border-radius:10px;background:color-mix(in srgb,var(--accent) 12%,#fff);display:flex;align-items:center;justify-content:center;flex:0 0 42px;font-size:16px;font-weight:700;color:var(--accent)}
+  .card .name{font-size:17px;font-weight:700;color:var(--accent)}
+  .card .var{font-size:12px;color:var(--ink-3);margin-top:1px}
+  .card .point{font-size:14px;color:var(--ink);font-weight:500;margin-bottom:10px}
+  .card .kv{font-size:13px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+  .card .kv b{color:var(--ink);font-weight:600}
+  .chip{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);margin:0 6px 6px 0}
+  .card .links{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px}
+  .card .links a{display:inline-flex;align-items:center;gap:3px;color:var(--accent);text-decoration:none;border:1px solid color-mix(in srgb,var(--accent) 35%,#fff);border-radius:6px;padding:3px 9px;margin:0 6px 6px 0;transition:background .15s}
+  .card .links a:hover{background:color-mix(in srgb,var(--accent) 10%,#fff)}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:0 2px 10px rgba(30,77,123,.05);margin-bottom:18px}
+  .panel svg{width:100%;height:auto;display:block}
+  .cap{font-size:12px;color:var(--ink-3);text-align:center;margin-top:10px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:13.5px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef4f9;color:var(--brand);font-weight:700;font-size:13px}
+  tr:last-child td{border-bottom:none}
+  td b{color:var(--ink)}
+  .note{font-size:13px;color:var(--ink-2);margin-top:10px}
+  .line{margin-bottom:18px}
+  .line h3{font-size:16px;color:var(--brand);margin-bottom:6px}
+  .line p{font-size:14px;color:var(--ink-2)}
+  .line p b{color:var(--ink)}
+  code{font-family:ui-monospace,Consolas,monospace;background:#edf2f7;border-radius:4px;padding:1px 5px;font-size:12px}
+
+  .bounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .bound{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:18px 20px}
+  .bound .t{font-size:15px;font-weight:700;color:#9a5b12;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .bound .t .mk{width:22px;height:22px;border-radius:50%;background:#f6d9a8;color:#9a5b12;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .bound p{font-size:13px;color:#6b4b22}
+
+  .quote{background:var(--brand);color:#fff;border-radius:var(--radius);padding:30px 34px;position:relative}
+  .quote::before{content:"";position:absolute;left:16px;top:14px;width:2px;bottom:14px;background:rgba(255,255,255,.35)}
+  .quote p{font-size:15px;line-height:1.9;color:rgba(255,255,255,.94);margin-bottom:12px}
+  .quote .hi{color:#ffe08a;font-weight:700}
+  .tip{background:#eef6f3;border:1px solid #c6e3d8;border-radius:12px;padding:16px 20px;font-size:13px;color:#1c5c48}
+  .back{display:inline-block;margin-top:22px;font-size:13px;color:var(--brand-2);text-decoration:none}
+  .back:hover{text-decoration:underline}
+
+  footer{margin-top:48px;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @media print{
+    body{background:#fff}
+    .hero{background:#1e4d7b !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,.panel,.bound,.quote,.tip,table{break-inside:avoid;box-shadow:none}
+    section{padding-top:26px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">第 5 章 · 智能体记忆与用户画像 · 学习总结</span>
+    <h1>让助手"记得"之前，先把记忆做成可检查的系统</h1>
+    <p class="lead">记忆不在模型参数里，而在每次调用前被显式组装的上下文里。<b>原话留痕、候选确认、按日期与范围读取、按版本修订，再由提示与模型持续优化</b>——第五章沿 Feya 把这四件事逐层跑通。</p>
+
+    <div class="flow">
+      <div class="node"><div class="num">01</div><div class="ttl">原话留痕</div><div class="sub">messages · quote</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">02</div><div class="ttl">候选确认</div><div class="sub">propose · decide</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">03</div><div class="ttl">双日期与范围</div><div class="sub">effective / known</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">04</div><div class="ttl">版本修订</div><div class="sub">previous_id · release</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">05</div><div class="ttl">整理器优化</div><div class="sub">提示词 · LoRA</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">06</div><div class="ttl">画像体验</div><div class="sub">影响预览</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2 class="sec">八个环节与验证证据</h2>
+    <p class="sec-desc">同一套 Feya 存储与观察机制：先验证记忆如何进入上下文，再逐步加入时间、关联、摘要、整理模型与画像设计。</p>
+    <div class="grid">
+      <div class="card" style="--accent:var(--c1)">
+        <div class="head"><div class="icon">1</div><div><div class="name">5-1 历史读取</div><div class="var">记忆与上下文的关系</div></div></div>
+        <div class="point">同一个问题，送入不同的历史读取预算，回答随输入而变——不是模型"自动记得"。</div>
+        <div><span class="chip">预算拆分</span><span class="chip">request / response 留痕</span></div>
+        <div class="links"><span class="lbl">证据：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter05/5-1_history_reading/results/my_budget/report.json" target="_blank" rel="noopener">my_budget ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter05/5-1_history_reading/results/my_headphones/report.json" target="_blank" rel="noopener">my_headphones ↗</a>
+        </div>
+      </div>
+      <div class="card" style="--accent:var(--c2)">
+        <div class="head"><div class="icon">2</div><div><div class="name">5-2 时间记忆</div><div class="var">更新时间顺序管理</div></div></div>
+        <div class="point">生效日与收到日分离：6/12 当时只知道 10 分钟，6/19 补录的 12 分钟只进入 6/20 的查询。</div>
+        <div><span class="chip">effective_at / known_at</span><span class="chip">answer:readback</span></div>
+        <div class="links"><span class="lbl">证据：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter05/5-2_temporal_memory/results/my-feya-2/feya.sqlite" target="_blank" rel="noopener">my-feya-2 数据库 ↗</a>
+        </div>
+      </div>
+      <div class="card" style="--accent:var(--c3)">
+        <div class="head"><div class="icon">3</div><div><div class="name">改进一次记忆整理</div><div class="var">记忆技能优化</div></div></div>
+        <div class="point">只改提取提示一句，「打算」类候选显式带出「尚未执行」；另两条无可见变化，不夸大规则收益。</div>
+        <div><span class="chip">同条件对照</span><span class="chip">新会话追问与泛化</span></div>
+        <div class="links"><span class="lbl">证据：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter05/feya/results/refine-before-clean/feya.sqlite" target="_blank" rel="noopener">修改前 ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter05/feya/results/refine-after/feya.sqlite" target="_blank" rel="noopener">修改后 ↗</a>
+        </div>
+      </div>
+      <div class="card" style="--accent:var(--c4)">
+        <div class="head"><div class="icon">4</div><div><div class="name">5-3 关联记忆</div><div class="var">记忆的组织与访问</div></div></div>
+        <div class="point"><code>content</code> 不扩展、<code>automatic</code> 才沿关联 antecedent 扩展读取范围。</div>
+        <div><span class="chip">recent / retrieved</span><span class="chip">邻居半径</span></div>
+        <div class="links"><span class="lbl">证据：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter05/5-3_relation_memory/results/my_antecedent/report.json" target="_blank" rel="noopener">关联扩展 ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter05/5-3_relation_memory/results/my_no_neighbors/report.json" target="_blank" rel="noopener">无邻居 ↗</a>
+        </div>
+      </div>
+      <div class="card" style="--accent:var(--c1)">
+        <div class="head"><div class="icon">5</div><div><div class="name">5-4 摘要回读</div><div class="var">概括与逐字证据</div></div></div>
+        <div class="point">摘要用来定位候选，逐字原话才可当引用；仅靠摘要证据不足时如实弃答，不猜。</div>
+        <div><span class="chip">直接命中</span><span class="chip">read_source</span></div>
+        <div class="links"><span class="lbl">证据：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter05/5-4_summary_readback/results/my_direct_hits/report.json" target="_blank" rel="noopener">直接命中 ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter05/5-4_summary_readback/results/my_visits/report.json" target="_blank" rel="noopener">回读对照 ↗</a>
+        </div>
+      </div>
+      <div class="card" style="--accent:var(--c2)">
+        <div class="head"><div class="icon">6</div><div><div class="name">5-5 记忆整理模型</div><div class="var">评价维度与持续优化</div></div></div>
+        <div class="point">逐轮与连续通过率、来源与格式、输入 token、外部调用量一起看；本地训练链路受 GPU 条件限制备注。</div>
+        <div><span class="chip">rule 40/80</span><span class="chip">api 68/80</span><span class="chip">LoRA / 观察室</span></div>
+        <div class="links"><span class="lbl">证据：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter05/5-5_memory_writer/runs/rule-dev/summary.json" target="_blank" rel="noopener">rule-dev ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter05/5-5_memory_writer/runs/api-dev/summary.json" target="_blank" rel="noopener">api-dev ↗</a>
+        </div>
+      </div>
+      <div class="card" style="--accent:var(--c3)">
+        <div class="head"><div class="icon">7</div><div><div class="name">A-MEM 扩展</div><div class="var">复杂记忆场景</div></div></div>
+        <div class="point">六条消息写入、绑定与回答跑通；旧笔记 context/tags 演化了，但检索索引与向量未同步更新。</div>
+        <div><span class="chip">笔记演化</span><span class="chip">绑定与来源观察</span></div>
+        <div class="links"><span class="lbl">证据：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter05/extensions/amem/results/my_topic_ds2_review.json" target="_blank" rel="noopener">成功批次观察 ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter05/extensions/amem/results/my_record_review.json" target="_blank" rel="noopener">示例观察 ↗</a>
+        </div>
+      </div>
+      <div class="card" style="--accent:var(--c4)">
+        <div class="head"><div class="icon">8</div><div><div class="name">5-6 综合设计</div><div class="var">用户画像与修订体验</div></div></div>
+        <div class="point">实现「修订影响范围预览」：确认前说清只改哪一项、旧版怎么留，并提前预警时间管理冲突。</div>
+        <div><span class="chip">preview_impact</span><span class="chip">正常 + 边界验证</span></div>
+        <div class="links"><span class="lbl">证据：</span>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter05/feya/results/design-5-6-v2/feya.sqlite" target="_blank" rel="noopener">验证数据库 ↗</a>
+          <a href="https://github.com/TidusWL/how-agentic/blob/main/code/chapter05/5-6_profile_memory/design/%E4%BF%AE%E8%AE%A2%E5%BD%B1%E5%93%8D%E8%8C%83%E5%9B%B4%E9%A2%84%E8%A7%88_%E5%AE%9E%E7%8E%B0%E8%AE%B0%E5%BD%95.md" target="_blank" rel="noopener">实现记录 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">记忆读写与访问闭环</h2>
+    <p class="sec-desc">沿一条信息追踪：从用户原话到候选、确认、存储，再到按范围与日期组装进回答；每一步都有可核对的留痕。</p>
+    <div class="panel">
+      <svg viewBox="0 0 1060 340" role="img" aria-label="Feya 记忆读写闭环图">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,0 L10,5 L0,10 Z" fill="#2b7ba8"/>
+          </marker>
+        </defs>
+        <rect x="20" y="40" width="170" height="86" rx="12" fill="#edf4fb" stroke="#9fc2e0"/>
+        <text x="105" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#1e4d7b">用户原话</text>
+        <text x="105" y="96" text-anchor="middle" font-size="12" fill="#4a5b6d">messages · source_id</text>
+        <text x="105" y="114" text-anchor="middle" font-size="11" fill="#7b8b9a">quote 逐字留痕</text>
+
+        <line x1="190" y1="83" x2="240" y2="83" stroke="#2b7ba8" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="245" y="40" width="170" height="86" rx="12" fill="#eef7f5" stroke="#9fd2ca"/>
+        <text x="330" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#147c78">提取候选</text>
+        <text x="330" y="96" text-anchor="middle" font-size="12" fill="#4a5b6d">Engine.extract</text>
+        <text x="330" y="114" text-anchor="middle" font-size="11" fill="#7b8b9a">提示词 / 本地整理器</text>
+
+        <line x1="415" y1="83" x2="465" y2="83" stroke="#2b7ba8" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="470" y="40" width="170" height="86" rx="12" fill="#f4f0fb" stroke="#c7b6e8"/>
+        <text x="555" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#6a4fb0">逐项确认</text>
+        <text x="555" y="96" text-anchor="middle" font-size="12" fill="#4a5b6d">propose → decide</text>
+        <text x="555" y="114" text-anchor="middle" font-size="11" fill="#7b8b9a">影响预览 · 不保存即无痕</text>
+
+        <line x1="640" y1="83" x2="690" y2="83" stroke="#2b7ba8" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="695" y="40" width="170" height="86" rx="12" fill="#fdf5e9" stroke="#e7c898"/>
+        <text x="780" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#a86d1a">分层存储</text>
+        <text x="780" y="96" text-anchor="middle" font-size="12" fill="#4a5b6d">memories · temporal</text>
+        <text x="780" y="114" text-anchor="middle" font-size="11" fill="#7b8b9a">版本链 / 双日期事件</text>
+
+        <line x1="865" y1="83" x2="915" y2="83" stroke="#2b7ba8" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="920" y="40" width="120" height="86" rx="12" fill="#edf4fb" stroke="#9fc2e0"/>
+        <text x="980" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#1e4d7b">上下文组装</text>
+        <text x="980" y="96" text-anchor="middle" font-size="12" fill="#4a5b6d">snapshot</text>
+        <text x="980" y="114" text-anchor="middle" font-size="11" fill="#7b8b9a">scope + 日期</text>
+
+        <path d="M980,126 L980,215 L880,215" fill="none" stroke="#2b7ba8" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="640" y="172" width="235" height="86" rx="12" fill="#fff" stroke="#c5d4e2"/>
+        <text x="757" y="204" text-anchor="middle" font-size="15" font-weight="700" fill="#1e4d7b">回答与依据核对</text>
+        <text x="757" y="228" text-anchor="middle" font-size="12" fill="#4a5b6d">respond · read_source</text>
+        <text x="757" y="246" text-anchor="middle" font-size="11" fill="#7b8b9a">「本次记忆」逐条可查</text>
+
+        <rect x="20" y="172" width="560" height="126" rx="12" fill="#f8fafc" stroke="#dbe5ee"/>
+        <text x="40" y="200" font-size="14" font-weight="700" fill="#1e4d7b">三层时间线，不能互相替代</text>
+        <text x="40" y="226" font-size="12.5" fill="#4a5b6d">① 生效时间 valid_from / effective_at：这条安排从哪天起成立</text>
+        <text x="40" y="248" font-size="12.5" fill="#4a5b6d">② 知识时间 received_on / known_at：用户在哪天告诉我（迟到补录不改写过去）</text>
+        <text x="40" y="270" font-size="12.5" fill="#4a5b6d">③ 版本链 previous_id / superseded：同 key 的旧记录如何被接替，且仍可回查原话</text>
+
+        <path d="M640,215 L590,215" fill="none" stroke="#7b8b9a" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+      </svg>
+      <div class="cap">图：Feya 的记忆读写闭环；虚线表示回答可回查原话，但不改写已确认记录。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">六条主线：从概念到画像设计</h2>
+    <p class="sec-desc">对应本次学习总结中"概念—上下文—读写—组织访问—行动经验与事实—时间顺序—优化评价—复杂场景"的完整链条。</p>
+    <div class="panel">
+      <div class="line"><h3>1. 记忆系统概念：记忆与上下文的关系</h3>
+        <p>5-1 的 <code>my_budget</code> / <code>my_headphones</code> 两次 <code>recent</code> 调用分别用 1007 / 1006 prompt tokens 选入消息，回答中的偏好都能追溯到本次输入。<b>没进入 snapshot 的旧消息不会自动生效</b>；网页「本次记忆」核对的就是这份实际输入。</p></div>
+      <div class="line"><h3>2. 读写过程：行动与经验、事实记录的区别</h3>
+        <p>写是 <code>extract → propose → decide → _write</code>，候选 <code>quote</code> 必须逐字来自当前用户消息；读由 <code>select_memories</code> 与 <code>temporal.memories</code> 合并去重。<code>pending</code> 是未决想法，<code>fact</code> 是"用户说过的事"而非工具核实过的事实，<code>preference</code> 是偏好，<code>note</code> 是记录；5-4 进一步把<b>摘要（用来定位）与逐字原话（用来核对）</b>分开。</p></div>
+      <div class="line"><h3>3. 组织与访问：范围、关联与回读</h3>
+        <p><code>scope</code> 隔离事项，局部要求优先于 <code>global</code>；5-3 证明 <code>content</code> 不扩展、<code>automatic</code> 才沿关联 antecedent 扩展；5-4 对比直接命中与摘要回读，说明证据不足时弃答优于猜测。</p></div>
+      <div class="line"><h3>4. 更新时间顺序管理</h3>
+        <p>5-2 的事件不可变，用 <code>release</code> 撤销专属覆盖而非删除；<code>my-feya-2</code> 固定 <code>effective_at=2026-06-12</code>，<code>known_at=6/12</code> 只答 10 分钟，<code>known_at=6/20</code> 才答 12 分钟。普通记忆则是 <code>previous_id</code> 版本链，补录旧时间写为 <code>historical</code> 而不顶替当前约定。</p></div>
+      <div class="line"><h3>5. 记忆技能与模型持续优化</h3>
+        <p>提示词对照让「打算」类候选显式带出「尚未执行」，但不宣称普遍提升；5-5 给出评价维度：候选逐轮与连续通过、格式与来源、输入 token、外部调用与本地资源开销。<code>rule-dev</code> 40/80、<code>api-dev</code> 68/80；本地训练与观察室受 GPU 条件限制备注未完成。</p></div>
+      <div class="line"><h3>6. 复杂记忆场景与用户画像设计</h3>
+        <p>A-MEM 的 <code>my_topic_ds2</code> 6/6 写入、绑定通过、回答格式合法；D1:16 更新了五条旧笔记的 <code>context</code>/<code>tags</code>，但 <code>indexed_text_unchanged</code> 与 <code>vector_row_unchanged</code> 说明索引向量没同步。5-6 的「修订影响范围预览」只读复用 <code>_write</code> 规则，正常修订、取消、新增、时间管理冲突与跨会话读取全部通过。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">三个容易记混的边界</h2>
+    <div class="bounds">
+      <div class="bound"><div class="t"><span class="mk">1</span>模型"记得" ≠ 上下文里有</div>
+        <p>只有进入 <code>snapshot.memories</code> 的内容参与回答；核对要看「本次记忆」与 <code>request.json</code>，不能凭回答顺口判断。</p></div>
+      <div class="bound"><div class="t"><span class="mk">2</span>候选 ≠ 已保存，事实 ≠ 已核实</div>
+        <p><code>propose</code> 只是建议，点「保留」落库才算记忆；<code>kind=fact</code> 表示用户陈述过，逐字 <code>quote</code> 是证据，不能替代外部核实。</p></div>
+      <div class="bound"><div class="t"><span class="mk">3</span>补录、修订、到期是三种操作</div>
+        <p>双日期查询是时间视图，<code>superseded</code> 是版本链，<code>release</code> 撤销专属覆盖而非删历史；测试日期用查询参数或开发时钟，不改系统时间。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">学习体会</h2>
+    <div class="quote">
+      <p>通过智能体记忆 Feya 的搭建与实验，我理解了个人智能体助手的记忆系统概念、记忆与上下文关系、记忆的读写过程、组织与访问、行动与经验还有事实记录的区别、记忆的更新时间顺序管理、记忆技能和模型持续优化、记忆评价维度到复杂记忆场景和用户画像设计的完整学习。</p>
+      <p class="hi">最核心的体会：可信的记忆系统不追求"仿佛记得"，而追求每一条被使用的记忆都能说清——它来自哪句原话、何时生效、何时被知道、被哪次修订接替。</p>
+    </div>
+    <p class="note" style="margin-top:16px">
+      <b>硬件条件备注：</b>5-5 的本地小模型基线、LoRA 微调、本地评价与 Feya 观察室依赖 CUDA GPU（<code>model.py:12,20</code>、<code>train.py:74,89</code> 硬编码 <code>.to('cuda')</code>；参考单卡 H20 96GB）。本机为 <code>torch 2.8.0+cpu</code>、<code>cuda_available=False</code>，该部分如实标注为受硬件条件限制未完成；后续在 GPU 机器上可从 TEACHING.md 第 2 节续跑。
+    </p>
+    <p class="note">
+      <b>上传提示：</b>根 <code>.gitignore</code> 默认忽略 <code>*.sqlite</code>、<code>runs/</code>、<code>work/</code>；上传验证证据时需显式包含本页链接指向的文件，且不要上传 <code>.env</code>、<code>.venv</code>、<code>models/</code> 与 API 密钥。
+    </p>
+    <a class="back" href="../../index.html">← 返回学习笔记首页</a>
+  </section>
+
+  <footer>
+    <span>本页为个人第五章学习总结，实验产物均来自本地真实运行记录。</span>
+    <span>第 5 章 · 智能体记忆与用户画像</span>
+  </footer>
+
+</main>
+</body>
+</html>
