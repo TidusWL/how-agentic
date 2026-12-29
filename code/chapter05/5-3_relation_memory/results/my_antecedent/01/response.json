@@ -1,0 +1,4869 @@
+{
+  "label": "content",
+  "status": "completed",
+  "usage": {
+    "prompt_tokens": 1022,
+    "completion_tokens": 156,
+    "total_tokens": 1178
+  },
+  "observation": {
+    "selected_ids": [
+      "D1:5",
+      "D1:7",
+      "D1:8",
+      "D1:9",
+      "D1:10",
+      "D6:1",
+      "D20:1",
+      "D20:3",
+      "D21:2",
+      "D28:6",
+      "D31:2",
+      "D31:3"
+    ],
+    "input_token_estimate": 1022,
+    "selection_trace": [
+      {
+        "id": "D1:9",
+        "reason": "seed",
+        "parent": null,
+        "accepted": true,
+        "estimated_size_if_added": 157
+      },
+      {
+        "id": "D1:10",
+        "reason": "seed",
+        "parent": null,
+        "accepted": true,
+        "estimated_size_if_added": 214
+      },
+      {
+        "id": "D31:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": true,
+        "estimated_size_if_added": 265
+      },
+      {
+        "id": "D20:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": true,
+        "estimated_size_if_added": 369
+      },
+      {
+        "id": "D31:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": true,
+        "estimated_size_if_added": 473
+      },
+      {
+        "id": "D20:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": true,
+        "estimated_size_if_added": 562
+      },
+      {
+        "id": "D1:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": true,
+        "estimated_size_if_added": 639
+      },
+      {
+        "id": "D1:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": true,
+        "estimated_size_if_added": 717
+      },
+      {
+        "id": "D21:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": true,
+        "estimated_size_if_added": 796
+      },
+      {
+        "id": "D28:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": true,
+        "estimated_size_if_added": 852
+      },
+      {
+        "id": "D1:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": true,
+        "estimated_size_if_added": 932
+      },
+      {
+        "id": "D6:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": true,
+        "estimated_size_if_added": 1022
+      },
+      {
+        "id": "D25:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1152
+      },
+      {
+        "id": "D28:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D1:37",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1066
+      },
+      {
+        "id": "D20:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1107
+      },
+      {
+        "id": "D11:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D7:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1069
+      },
+      {
+        "id": "D1:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D8:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D28:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D17:27",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1070
+      },
+      {
+        "id": "D19:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1070
+      },
+      {
+        "id": "D6:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1126
+      },
+      {
+        "id": "D28:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D1:25",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1071
+      },
+      {
+        "id": "D1:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1095
+      },
+      {
+        "id": "D28:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D18:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D22:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1073
+      },
+      {
+        "id": "D23:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1074
+      },
+      {
+        "id": "D11:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1135
+      },
+      {
+        "id": "D28:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1096
+      },
+      {
+        "id": "D11:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D26:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D27:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1071
+      },
+      {
+        "id": "D5:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D20:21",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D21:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1095
+      },
+      {
+        "id": "D26:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1099
+      },
+      {
+        "id": "D13:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D17:23",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D18:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D28:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D2:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D3:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D9:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D16:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D20:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D29:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D11:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1100
+      },
+      {
+        "id": "D6:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1074
+      },
+      {
+        "id": "D20:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1108
+      },
+      {
+        "id": "D1:21",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D4:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D25:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D26:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D28:26",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D8:38",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D15:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D21:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D27:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D14:32",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D18:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D28:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1079
+      },
+      {
+        "id": "D20:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1115
+      },
+      {
+        "id": "D1:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D6:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D10:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D13:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D28:22",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D3:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1095
+      },
+      {
+        "id": "D7:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1092
+      },
+      {
+        "id": "D15:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D15:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D30:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1094
+      },
+      {
+        "id": "D8:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1094
+      },
+      {
+        "id": "D9:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D17:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D16:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D17:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D19:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D2:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1093
+      },
+      {
+        "id": "D7:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1094
+      },
+      {
+        "id": "D1:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1092
+      },
+      {
+        "id": "D26:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1093
+      },
+      {
+        "id": "D13:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1131
+      },
+      {
+        "id": "D12:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D20:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1108
+      },
+      {
+        "id": "D25:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1109
+      },
+      {
+        "id": "D14:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1115
+      },
+      {
+        "id": "D3:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1101
+      },
+      {
+        "id": "D22:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1105
+      },
+      {
+        "id": "D17:31",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1104
+      },
+      {
+        "id": "D27:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1119
+      },
+      {
+        "id": "D25:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1121
+      },
+      {
+        "id": "D24:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1124
+      },
+      {
+        "id": "D5:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1120
+      },
+      {
+        "id": "D10:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1130
+      },
+      {
+        "id": "D20:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1120
+      },
+      {
+        "id": "D26:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1125
+      },
+      {
+        "id": "D29:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1118
+      },
+      {
+        "id": "D3:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1139
+      },
+      {
+        "id": "D18:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1122
+      },
+      {
+        "id": "D31:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1137
+      },
+      {
+        "id": "D23:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1148
+      },
+      {
+        "id": "D1:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D1:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D1:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D1:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D1:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1104
+      },
+      {
+        "id": "D1:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D1:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1098
+      },
+      {
+        "id": "D1:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1119
+      },
+      {
+        "id": "D1:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1127
+      },
+      {
+        "id": "D1:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1073
+      },
+      {
+        "id": "D1:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1137
+      },
+      {
+        "id": "D1:22",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1096
+      },
+      {
+        "id": "D1:23",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1103
+      },
+      {
+        "id": "D1:24",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1099
+      },
+      {
+        "id": "D1:26",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D1:27",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1120
+      },
+      {
+        "id": "D1:28",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D1:29",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D1:30",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1096
+      },
+      {
+        "id": "D1:31",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D1:32",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1070
+      },
+      {
+        "id": "D1:33",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D1:34",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D1:35",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D1:36",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D2:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1114
+      },
+      {
+        "id": "D2:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1098
+      },
+      {
+        "id": "D2:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D2:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D2:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D2:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1091
+      },
+      {
+        "id": "D2:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1088
+      },
+      {
+        "id": "D2:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1100
+      },
+      {
+        "id": "D2:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D2:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D2:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D2:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D2:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1072
+      },
+      {
+        "id": "D2:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1117
+      },
+      {
+        "id": "D2:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D2:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1125
+      },
+      {
+        "id": "D2:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1097
+      },
+      {
+        "id": "D2:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1102
+      },
+      {
+        "id": "D2:21",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D3:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1118
+      },
+      {
+        "id": "D3:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1073
+      },
+      {
+        "id": "D3:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D3:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1099
+      },
+      {
+        "id": "D3:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D3:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1112
+      },
+      {
+        "id": "D3:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D3:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D3:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D3:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1079
+      },
+      {
+        "id": "D3:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D3:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1095
+      },
+      {
+        "id": "D3:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1074
+      },
+      {
+        "id": "D3:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1102
+      },
+      {
+        "id": "D3:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D3:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D3:21",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1091
+      },
+      {
+        "id": "D3:22",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D3:23",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1073
+      },
+      {
+        "id": "D4:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1115
+      },
+      {
+        "id": "D4:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D4:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1120
+      },
+      {
+        "id": "D4:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D4:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1119
+      },
+      {
+        "id": "D4:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1067
+      },
+      {
+        "id": "D4:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1115
+      },
+      {
+        "id": "D4:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D4:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1106
+      },
+      {
+        "id": "D4:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1073
+      },
+      {
+        "id": "D4:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1103
+      },
+      {
+        "id": "D4:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1098
+      },
+      {
+        "id": "D4:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D4:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D4:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1105
+      },
+      {
+        "id": "D4:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D4:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D4:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D4:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1103
+      },
+      {
+        "id": "D4:21",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D4:22",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D4:23",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1071
+      },
+      {
+        "id": "D4:24",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D4:25",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D5:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1124
+      },
+      {
+        "id": "D5:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1092
+      },
+      {
+        "id": "D5:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1106
+      },
+      {
+        "id": "D5:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D5:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1125
+      },
+      {
+        "id": "D5:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D5:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1099
+      },
+      {
+        "id": "D5:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1079
+      },
+      {
+        "id": "D5:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D5:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D5:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1072
+      },
+      {
+        "id": "D5:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1066
+      },
+      {
+        "id": "D5:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1067
+      },
+      {
+        "id": "D5:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1064
+      },
+      {
+        "id": "D6:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1117
+      },
+      {
+        "id": "D6:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1129
+      },
+      {
+        "id": "D6:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1160
+      },
+      {
+        "id": "D6:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1133
+      },
+      {
+        "id": "D6:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D6:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D6:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1069
+      },
+      {
+        "id": "D6:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D6:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1088
+      },
+      {
+        "id": "D6:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D6:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D6:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1120
+      },
+      {
+        "id": "D6:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D6:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D6:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D7:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1101
+      },
+      {
+        "id": "D7:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D7:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1106
+      },
+      {
+        "id": "D7:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D7:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1102
+      },
+      {
+        "id": "D7:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D7:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D7:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D7:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D7:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D7:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1100
+      },
+      {
+        "id": "D7:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D7:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1096
+      },
+      {
+        "id": "D7:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D7:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D7:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1108
+      },
+      {
+        "id": "D7:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D7:21",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1096
+      },
+      {
+        "id": "D8:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1073
+      },
+      {
+        "id": "D8:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D8:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D8:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D8:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1094
+      },
+      {
+        "id": "D8:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1092
+      },
+      {
+        "id": "D8:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1067
+      },
+      {
+        "id": "D8:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1102
+      },
+      {
+        "id": "D8:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1116
+      },
+      {
+        "id": "D8:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D8:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1072
+      },
+      {
+        "id": "D8:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D8:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1103
+      },
+      {
+        "id": "D8:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D8:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1107
+      },
+      {
+        "id": "D8:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D8:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1105
+      },
+      {
+        "id": "D8:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D8:21",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1105
+      },
+      {
+        "id": "D8:22",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D8:23",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1102
+      },
+      {
+        "id": "D8:24",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1079
+      },
+      {
+        "id": "D8:25",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1093
+      },
+      {
+        "id": "D8:26",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D8:27",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1093
+      },
+      {
+        "id": "D8:28",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D8:29",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D8:30",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1122
+      },
+      {
+        "id": "D8:31",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D8:32",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1070
+      },
+      {
+        "id": "D8:33",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1071
+      },
+      {
+        "id": "D8:34",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1126
+      },
+      {
+        "id": "D8:35",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D8:36",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1094
+      },
+      {
+        "id": "D8:37",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D8:39",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1067
+      },
+      {
+        "id": "D8:40",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1065
+      },
+      {
+        "id": "D9:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1109
+      },
+      {
+        "id": "D9:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D9:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1094
+      },
+      {
+        "id": "D9:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1079
+      },
+      {
+        "id": "D9:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1100
+      },
+      {
+        "id": "D9:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1072
+      },
+      {
+        "id": "D9:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1110
+      },
+      {
+        "id": "D9:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1113
+      },
+      {
+        "id": "D9:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1117
+      },
+      {
+        "id": "D9:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D9:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D9:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1079
+      },
+      {
+        "id": "D9:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D9:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D9:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D9:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D9:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1107
+      },
+      {
+        "id": "D9:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1070
+      },
+      {
+        "id": "D9:21",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D9:22",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D9:23",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1071
+      },
+      {
+        "id": "D9:24",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D9:25",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1067
+      },
+      {
+        "id": "D10:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1092
+      },
+      {
+        "id": "D10:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D10:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1096
+      },
+      {
+        "id": "D10:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D10:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D10:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D10:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1101
+      },
+      {
+        "id": "D10:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D10:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D10:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1068
+      },
+      {
+        "id": "D10:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1099
+      },
+      {
+        "id": "D10:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D10:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1068
+      },
+      {
+        "id": "D11:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1101
+      },
+      {
+        "id": "D11:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1098
+      },
+      {
+        "id": "D11:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1093
+      },
+      {
+        "id": "D11:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1121
+      },
+      {
+        "id": "D11:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D11:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1117
+      },
+      {
+        "id": "D11:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D11:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D11:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D11:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1094
+      },
+      {
+        "id": "D11:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D11:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1088
+      },
+      {
+        "id": "D11:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D11:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1068
+      },
+      {
+        "id": "D11:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1070
+      },
+      {
+        "id": "D12:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1125
+      },
+      {
+        "id": "D12:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D12:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D12:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1098
+      },
+      {
+        "id": "D12:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1096
+      },
+      {
+        "id": "D12:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D12:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1109
+      },
+      {
+        "id": "D12:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1115
+      },
+      {
+        "id": "D12:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D12:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1114
+      },
+      {
+        "id": "D12:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1099
+      },
+      {
+        "id": "D12:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D12:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D13:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D13:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1092
+      },
+      {
+        "id": "D13:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D13:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1070
+      },
+      {
+        "id": "D13:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1094
+      },
+      {
+        "id": "D13:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1094
+      },
+      {
+        "id": "D13:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1073
+      },
+      {
+        "id": "D13:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1098
+      },
+      {
+        "id": "D13:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D13:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1098
+      },
+      {
+        "id": "D13:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1071
+      },
+      {
+        "id": "D13:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D13:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1092
+      },
+      {
+        "id": "D13:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D13:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D13:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1074
+      },
+      {
+        "id": "D13:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1065
+      },
+      {
+        "id": "D14:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1126
+      },
+      {
+        "id": "D14:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1137
+      },
+      {
+        "id": "D14:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1100
+      },
+      {
+        "id": "D14:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1091
+      },
+      {
+        "id": "D14:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1099
+      },
+      {
+        "id": "D14:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1068
+      },
+      {
+        "id": "D14:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1124
+      },
+      {
+        "id": "D14:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D14:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1107
+      },
+      {
+        "id": "D14:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1100
+      },
+      {
+        "id": "D14:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1135
+      },
+      {
+        "id": "D14:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1104
+      },
+      {
+        "id": "D14:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D14:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1102
+      },
+      {
+        "id": "D14:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1066
+      },
+      {
+        "id": "D14:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D14:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D14:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D14:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1074
+      },
+      {
+        "id": "D14:21",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D14:22",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D14:23",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1104
+      },
+      {
+        "id": "D14:24",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D14:25",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1107
+      },
+      {
+        "id": "D14:26",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D14:27",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1111
+      },
+      {
+        "id": "D14:28",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D14:29",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1101
+      },
+      {
+        "id": "D14:30",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D14:31",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D14:33",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D14:34",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D15:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1111
+      },
+      {
+        "id": "D15:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1095
+      },
+      {
+        "id": "D15:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1111
+      },
+      {
+        "id": "D15:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1071
+      },
+      {
+        "id": "D15:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1099
+      },
+      {
+        "id": "D15:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D15:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1097
+      },
+      {
+        "id": "D15:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1130
+      },
+      {
+        "id": "D15:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1111
+      },
+      {
+        "id": "D15:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1095
+      },
+      {
+        "id": "D15:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D15:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D15:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1097
+      },
+      {
+        "id": "D15:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D15:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1067
+      },
+      {
+        "id": "D15:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D16:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1115
+      },
+      {
+        "id": "D16:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D16:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1102
+      },
+      {
+        "id": "D16:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1115
+      },
+      {
+        "id": "D16:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1074
+      },
+      {
+        "id": "D16:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1097
+      },
+      {
+        "id": "D16:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1103
+      },
+      {
+        "id": "D16:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1113
+      },
+      {
+        "id": "D16:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1088
+      },
+      {
+        "id": "D16:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D16:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1067
+      },
+      {
+        "id": "D16:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D16:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1073
+      },
+      {
+        "id": "D16:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1066
+      },
+      {
+        "id": "D17:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1091
+      },
+      {
+        "id": "D17:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D17:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D17:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1109
+      },
+      {
+        "id": "D17:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1073
+      },
+      {
+        "id": "D17:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D17:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D17:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D17:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1073
+      },
+      {
+        "id": "D17:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D17:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1097
+      },
+      {
+        "id": "D17:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D17:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1121
+      },
+      {
+        "id": "D17:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1122
+      },
+      {
+        "id": "D17:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D17:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D17:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D17:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D17:21",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1127
+      },
+      {
+        "id": "D17:22",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1110
+      },
+      {
+        "id": "D17:24",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D17:25",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1071
+      },
+      {
+        "id": "D17:26",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1092
+      },
+      {
+        "id": "D17:28",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D17:29",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1094
+      },
+      {
+        "id": "D17:30",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1088
+      },
+      {
+        "id": "D17:32",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1098
+      },
+      {
+        "id": "D17:33",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D17:34",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1091
+      },
+      {
+        "id": "D17:35",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1068
+      },
+      {
+        "id": "D17:36",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D17:37",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1066
+      },
+      {
+        "id": "D18:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D18:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D18:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D18:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D18:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1138
+      },
+      {
+        "id": "D18:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D18:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1099
+      },
+      {
+        "id": "D18:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D18:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D18:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D18:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1095
+      },
+      {
+        "id": "D18:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1069
+      },
+      {
+        "id": "D18:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D18:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D18:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D18:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1070
+      },
+      {
+        "id": "D19:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D19:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1092
+      },
+      {
+        "id": "D19:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D19:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D19:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1088
+      },
+      {
+        "id": "D19:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1106
+      },
+      {
+        "id": "D19:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1118
+      },
+      {
+        "id": "D19:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1102
+      },
+      {
+        "id": "D19:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1070
+      },
+      {
+        "id": "D19:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D19:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1094
+      },
+      {
+        "id": "D19:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1098
+      },
+      {
+        "id": "D19:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D19:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1071
+      },
+      {
+        "id": "D19:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1072
+      },
+      {
+        "id": "D20:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1100
+      },
+      {
+        "id": "D20:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1102
+      },
+      {
+        "id": "D20:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1120
+      },
+      {
+        "id": "D20:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1120
+      },
+      {
+        "id": "D20:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1142
+      },
+      {
+        "id": "D20:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1117
+      },
+      {
+        "id": "D20:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D20:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1088
+      },
+      {
+        "id": "D20:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D20:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D20:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D20:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D20:22",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D21:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1104
+      },
+      {
+        "id": "D21:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D21:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D21:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D21:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D21:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1110
+      },
+      {
+        "id": "D21:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1129
+      },
+      {
+        "id": "D21:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1066
+      },
+      {
+        "id": "D21:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D21:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1092
+      },
+      {
+        "id": "D21:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D21:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D21:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1079
+      },
+      {
+        "id": "D21:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1070
+      },
+      {
+        "id": "D21:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D21:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1067
+      },
+      {
+        "id": "D22:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1129
+      },
+      {
+        "id": "D22:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1091
+      },
+      {
+        "id": "D22:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1073
+      },
+      {
+        "id": "D22:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D22:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D22:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1094
+      },
+      {
+        "id": "D22:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1099
+      },
+      {
+        "id": "D22:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1117
+      },
+      {
+        "id": "D22:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1104
+      },
+      {
+        "id": "D22:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D22:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D22:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D22:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1111
+      },
+      {
+        "id": "D22:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1092
+      },
+      {
+        "id": "D22:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D22:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D22:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D23:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1159
+      },
+      {
+        "id": "D23:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1111
+      },
+      {
+        "id": "D23:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D23:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D23:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D23:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1073
+      },
+      {
+        "id": "D23:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D23:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D23:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D23:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1096
+      },
+      {
+        "id": "D23:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D23:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1111
+      },
+      {
+        "id": "D23:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1092
+      },
+      {
+        "id": "D23:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D23:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1079
+      },
+      {
+        "id": "D23:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D23:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1074
+      },
+      {
+        "id": "D23:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D23:21",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1068
+      },
+      {
+        "id": "D24:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1123
+      },
+      {
+        "id": "D24:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1122
+      },
+      {
+        "id": "D24:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1079
+      },
+      {
+        "id": "D24:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D24:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D24:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D24:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D24:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1092
+      },
+      {
+        "id": "D24:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1095
+      },
+      {
+        "id": "D24:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D24:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1113
+      },
+      {
+        "id": "D24:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1094
+      },
+      {
+        "id": "D24:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D24:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1107
+      },
+      {
+        "id": "D24:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D24:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D24:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D24:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D24:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1098
+      },
+      {
+        "id": "D24:21",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D25:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1072
+      },
+      {
+        "id": "D25:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1115
+      },
+      {
+        "id": "D25:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1113
+      },
+      {
+        "id": "D25:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D25:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1099
+      },
+      {
+        "id": "D25:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1098
+      },
+      {
+        "id": "D25:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1094
+      },
+      {
+        "id": "D25:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D25:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1098
+      },
+      {
+        "id": "D25:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1129
+      },
+      {
+        "id": "D25:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D25:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1101
+      },
+      {
+        "id": "D25:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1079
+      },
+      {
+        "id": "D25:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D25:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D25:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D25:21",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D25:22",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1088
+      },
+      {
+        "id": "D25:23",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1072
+      },
+      {
+        "id": "D25:24",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D25:25",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D26:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1094
+      },
+      {
+        "id": "D26:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1088
+      },
+      {
+        "id": "D26:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1100
+      },
+      {
+        "id": "D26:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D26:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1114
+      },
+      {
+        "id": "D26:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1107
+      },
+      {
+        "id": "D26:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1088
+      },
+      {
+        "id": "D26:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D26:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1074
+      },
+      {
+        "id": "D26:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1071
+      },
+      {
+        "id": "D27:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1111
+      },
+      {
+        "id": "D27:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1092
+      },
+      {
+        "id": "D27:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D27:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1104
+      },
+      {
+        "id": "D27:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1099
+      },
+      {
+        "id": "D27:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1100
+      },
+      {
+        "id": "D27:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1099
+      },
+      {
+        "id": "D27:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1072
+      },
+      {
+        "id": "D27:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D27:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1070
+      },
+      {
+        "id": "D27:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D28:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1074
+      },
+      {
+        "id": "D28:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1091
+      },
+      {
+        "id": "D28:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D28:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1096
+      },
+      {
+        "id": "D28:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D28:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1096
+      },
+      {
+        "id": "D28:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1081
+      },
+      {
+        "id": "D28:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1095
+      },
+      {
+        "id": "D28:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1108
+      },
+      {
+        "id": "D28:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D28:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1121
+      },
+      {
+        "id": "D28:20",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1073
+      },
+      {
+        "id": "D28:21",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1118
+      },
+      {
+        "id": "D28:23",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1102
+      },
+      {
+        "id": "D28:24",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1080
+      },
+      {
+        "id": "D28:25",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1103
+      },
+      {
+        "id": "D28:27",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1112
+      },
+      {
+        "id": "D28:28",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D28:29",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1074
+      },
+      {
+        "id": "D28:30",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1117
+      },
+      {
+        "id": "D28:31",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1074
+      },
+      {
+        "id": "D28:32",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1091
+      },
+      {
+        "id": "D28:33",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D28:34",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D28:35",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1066
+      },
+      {
+        "id": "D29:2",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1102
+      },
+      {
+        "id": "D29:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1128
+      },
+      {
+        "id": "D29:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1101
+      },
+      {
+        "id": "D29:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1110
+      },
+      {
+        "id": "D29:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1067
+      },
+      {
+        "id": "D29:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D29:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D29:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1088
+      },
+      {
+        "id": "D29:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D29:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1074
+      },
+      {
+        "id": "D29:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1085
+      },
+      {
+        "id": "D29:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D29:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1079
+      },
+      {
+        "id": "D29:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1093
+      },
+      {
+        "id": "D30:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1106
+      },
+      {
+        "id": "D30:3",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1071
+      },
+      {
+        "id": "D30:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D30:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D30:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1096
+      },
+      {
+        "id": "D30:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D30:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1076
+      },
+      {
+        "id": "D30:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D30:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1114
+      },
+      {
+        "id": "D30:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1078
+      },
+      {
+        "id": "D30:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1099
+      },
+      {
+        "id": "D30:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D30:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1096
+      },
+      {
+        "id": "D30:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D30:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1075
+      },
+      {
+        "id": "D30:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1071
+      },
+      {
+        "id": "D30:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D30:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1070
+      },
+      {
+        "id": "D31:1",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1111
+      },
+      {
+        "id": "D31:4",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D31:5",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D31:6",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D31:7",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D31:8",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1086
+      },
+      {
+        "id": "D31:9",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1077
+      },
+      {
+        "id": "D31:10",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1072
+      },
+      {
+        "id": "D31:11",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1104
+      },
+      {
+        "id": "D31:12",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1083
+      },
+      {
+        "id": "D31:13",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1098
+      },
+      {
+        "id": "D31:14",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1089
+      },
+      {
+        "id": "D31:15",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1088
+      },
+      {
+        "id": "D31:16",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1087
+      },
+      {
+        "id": "D31:17",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1090
+      },
+      {
+        "id": "D31:18",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1082
+      },
+      {
+        "id": "D31:19",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1100
+      },
+      {
+        "id": "D31:21",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1072
+      },
+      {
+        "id": "D31:22",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1084
+      },
+      {
+        "id": "D31:23",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1068
+      },
+      {
+        "id": "D31:24",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1072
+      },
+      {
+        "id": "D31:25",
+        "reason": "ranked_fill",
+        "parent": null,
+        "accepted": false,
+        "estimated_size_if_added": 1066
+      }
+    ],
+    "assessment": {
+      "format_valid": true,
+      "parsed": {
+        "answer": "Python and C++",
+        "evidence": [
+          "D1:8"
+        ]
+      },
+      "abstained": false,
+      "unavailable_citations": [],
+      "lexical_f1": 1.0
+    }
+  },
+  "http_status": 200,
+  "content_type": "application/json",
+  "protocol": "json",
+  "finish_reason": "stop",
+  "content": "{\"answer\":\"Python and C++\",\"evidence\":[\"D1:8\"]}",
+  "elapsed_seconds": 1.827
+}
