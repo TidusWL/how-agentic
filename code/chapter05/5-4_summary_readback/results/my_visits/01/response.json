@@ -1,0 +1,30 @@
+{
+  "label": "仅摘要",
+  "status": "completed",
+  "usage": {
+    "prompt_tokens": 916,
+    "completion_tokens": 552,
+    "total_tokens": 1468
+  },
+  "observation": {
+    "assessment": {
+      "format_valid": true,
+      "bare_json": true,
+      "parsed": {
+        "answer": "Once",
+        "evidence": [
+          "D1:8"
+        ]
+      },
+      "abstained": false,
+      "unavailable_citations": [],
+      "lexical_f1": 0.0
+    }
+  },
+  "http_status": 200,
+  "content_type": "application/json",
+  "protocol": "json",
+  "finish_reason": "stop",
+  "content": "{\"answer\":\"Once\",\"evidence\":[\"D1:8\"]}",
+  "elapsed_seconds": 4.826
+}

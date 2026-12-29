@@ -1,0 +1,171 @@
+{
+  "title": "摘要与回查：本次查询和回答",
+  "mode": "fresh_api_case",
+  "status": "completed",
+  "model": "deepseek-v4.1-flash-1017",
+  "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "request_cap": 4,
+  "automatic_retries": 0,
+  "calls": [
+    {
+      "label": "仅摘要",
+      "status": "completed",
+      "usage": {
+        "prompt_tokens": 916,
+        "completion_tokens": 552,
+        "total_tokens": 1468
+      },
+      "observation": {
+        "assessment": {
+          "format_valid": true,
+          "bare_json": true,
+          "parsed": {
+            "answer": "Once",
+            "evidence": [
+              "D1:8"
+            ]
+          },
+          "abstained": false,
+          "unavailable_citations": [],
+          "lexical_f1": 0.0
+        }
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "protocol": "json",
+      "finish_reason": "stop",
+      "content": "{\"answer\":\"Once\",\"evidence\":[\"D1:8\"]}",
+      "elapsed_seconds": 4.826
+    },
+    {
+      "label": "生成草稿与查询",
+      "status": "completed",
+      "usage": {
+        "prompt_tokens": 889,
+        "completion_tokens": 315,
+        "total_tokens": 1204
+      },
+      "observation": {},
+      "http_status": 200,
+      "content_type": "application/json",
+      "protocol": "json",
+      "finish_reason": "stop",
+      "content": "{\"draft\":{\"answer\":null,\"evidence\":[\"D1:8\"]},\"queries\":[\"Jolene France trips count\",\"Jolene Paris 2010 pendant France travel\"]}",
+      "elapsed_seconds": 2.85
+    },
+    {
+      "label": "检查草稿，不补材料",
+      "status": "completed",
+      "usage": {
+        "prompt_tokens": 929,
+        "completion_tokens": 412,
+        "total_tokens": 1341
+      },
+      "observation": {
+        "input_token_estimate": 1018,
+        "selected_ids": [],
+        "assessment": {
+          "format_valid": true,
+          "bare_json": true,
+          "parsed": {
+            "answer": "Once",
+            "evidence": [
+              "D1:8"
+            ]
+          },
+          "abstained": false,
+          "unavailable_citations": [],
+          "lexical_f1": 0.0
+        }
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "protocol": "json",
+      "finish_reason": "stop",
+      "content": "{\"answer\":\"Once\",\"evidence\":[\"D1:8\"]}",
+      "elapsed_seconds": 3.402
+    },
+    {
+      "label": "查回原文后回答",
+      "status": "completed",
+      "usage": {
+        "prompt_tokens": 2323,
+        "completion_tokens": 492,
+        "total_tokens": 2815
+      },
+      "observation": {
+        "input_token_estimate": 2434,
+        "selected_ids": [
+          "D1:7",
+          "D1:8",
+          "D1:9",
+          "D2:18",
+          "D2:19",
+          "D2:20",
+          "D2:23",
+          "D2:24",
+          "D2:25",
+          "D15:15",
+          "D15:16",
+          "D15:17",
+          "D24:1",
+          "D24:2",
+          "D24:3",
+          "D30:2",
+          "D30:3",
+          "D30:4"
+        ],
+        "assessment": {
+          "format_valid": true,
+          "bare_json": true,
+          "parsed": {
+            "answer": "Twice",
+            "evidence": [
+              "D1:8",
+              "D2:24"
+            ]
+          },
+          "abstained": false,
+          "unavailable_citations": [],
+          "lexical_f1": 0.0
+        }
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "protocol": "json",
+      "finish_reason": "stop",
+      "content": "{\"answer\":\"Twice\",\"evidence\":[\"D1:8\",\"D2:24\"]}",
+      "elapsed_seconds": 3.531
+    }
+  ],
+  "details": {
+    "question": {
+      "id": "conv-48-q19",
+      "conversation": "conv-48",
+      "source_index": 7,
+      "qa_index": 19,
+      "question": "How many times has Jolene been to France?",
+      "answer": "two times",
+      "evidence": [
+        "D2:24",
+        "D1:8"
+      ],
+      "category": 1
+    },
+    "neighbor_radius": 1,
+    "bundle_sha256": "513d937965076dfcad29d6e8bb0b22d95de23854070e415134f79f84db08b0e2",
+    "note": "摘要固定为已有材料，本次重新生成查询与回答；未重新生成摘要，不含标注原文组。"
+  },
+  "source_sha256": {
+    "lesson_api.py": "a001c8725d5db8a734d59d1f999a497831e4db1860755a84060ee535e5f0bee8",
+    "chat_response.py": "4125e14431dbbce979223f8f76dac2049e92c88c20ffbf07ea23e292a83182fc",
+    "read_case.py": "eb44aeecba66c4f54eb13f89344e6df6cb11cb051e49d865ace91d9b677bce45",
+    "protocol.py": "e773c9485471aa63e77c6e693666e11371a6eb77ec5e634305d1ec2f487bc078",
+    "reading.py": "2bbc56d2dfefc853bf0894e2d12ccac325397c9e69759d08f79a318b996dec1a"
+  },
+  "usage": {
+    "requests_started": 4,
+    "reported_total_tokens": 6828,
+    "requests_with_unknown_usage": 0
+  }
+}

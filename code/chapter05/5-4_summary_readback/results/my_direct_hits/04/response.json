@@ -1,0 +1,37 @@
+{
+  "label": "查回原文后回答",
+  "status": "completed",
+  "usage": {
+    "prompt_tokens": 1532,
+    "completion_tokens": 172,
+    "total_tokens": 1704
+  },
+  "observation": {
+    "input_token_estimate": 1620,
+    "selected_ids": [
+      "D21:15",
+      "D21:18",
+      "D23:3",
+      "D29:10"
+    ],
+    "assessment": {
+      "format_valid": true,
+      "bare_json": true,
+      "parsed": {
+        "answer": "Stout",
+        "evidence": [
+          "D21:15"
+        ]
+      },
+      "abstained": false,
+      "unavailable_citations": [],
+      "lexical_f1": 0.6666666666666666
+    }
+  },
+  "http_status": 200,
+  "content_type": "application/json",
+  "protocol": "json",
+  "finish_reason": "stop",
+  "content": "{\"answer\":\"Stout\",\"evidence\":[\"D21:15\"]}",
+  "elapsed_seconds": 1.569
+}

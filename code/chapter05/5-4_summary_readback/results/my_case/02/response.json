@@ -1,0 +1,16 @@
+{
+  "label": "生成草稿与查询",
+  "status": "completed",
+  "usage": {
+    "prompt_tokens": 1235,
+    "completion_tokens": 248,
+    "total_tokens": 1483
+  },
+  "observation": {},
+  "http_status": 200,
+  "content_type": "application/json",
+  "protocol": "json",
+  "finish_reason": "stop",
+  "content": "{\"draft\":{\"answer\":null,\"evidence\":[]},\"queries\":[\"McGee's bar beer\",\"McGee's Pub beer served\"]}",
+  "elapsed_seconds": 2.269
+}

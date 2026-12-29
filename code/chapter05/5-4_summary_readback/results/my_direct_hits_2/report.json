@@ -1,0 +1,153 @@
+{
+  "title": "摘要与回查：本次查询和回答",
+  "mode": "fresh_api_case",
+  "status": "completed",
+  "model": "deepseek-v4.1-flash-1017",
+  "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "request_cap": 4,
+  "automatic_retries": 0,
+  "calls": [
+    {
+      "label": "仅摘要",
+      "status": "completed",
+      "usage": {
+        "prompt_tokens": 1262,
+        "completion_tokens": 117,
+        "total_tokens": 1379
+      },
+      "observation": {
+        "assessment": {
+          "format_valid": true,
+          "bare_json": true,
+          "parsed": {
+            "answer": null,
+            "evidence": []
+          },
+          "abstained": true,
+          "unavailable_citations": [],
+          "lexical_f1": 0.0
+        }
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "protocol": "json",
+      "finish_reason": "stop",
+      "content": "{\"answer\":null,\"evidence\":[]}",
+      "elapsed_seconds": 1.583
+    },
+    {
+      "label": "生成草稿与查询",
+      "status": "completed",
+      "usage": {
+        "prompt_tokens": 1235,
+        "completion_tokens": 276,
+        "total_tokens": 1511
+      },
+      "observation": {},
+      "http_status": 200,
+      "content_type": "application/json",
+      "protocol": "json",
+      "finish_reason": "stop",
+      "content": "{\"draft\":{\"answer\":null,\"evidence\":[\"D21:13\",\"D21:18\",\"D29:8\"]},\"queries\":[\"McGee's bar beer served\",\"McGee's Pub what kind of beer\"]}",
+      "elapsed_seconds": 2.431
+    },
+    {
+      "label": "检查草稿，不补材料",
+      "status": "completed",
+      "usage": {
+        "prompt_tokens": 1287,
+        "completion_tokens": 160,
+        "total_tokens": 1447
+      },
+      "observation": {
+        "input_token_estimate": 1374,
+        "selected_ids": [],
+        "assessment": {
+          "format_valid": true,
+          "bare_json": true,
+          "parsed": {
+            "answer": null,
+            "evidence": []
+          },
+          "abstained": true,
+          "unavailable_citations": [],
+          "lexical_f1": 0.0
+        }
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "protocol": "json",
+      "finish_reason": "stop",
+      "content": "{\"answer\":null,\"evidence\":[]}",
+      "elapsed_seconds": 1.573
+    },
+    {
+      "label": "查回原文后回答",
+      "status": "completed",
+      "usage": {
+        "prompt_tokens": 1549,
+        "completion_tokens": 245,
+        "total_tokens": 1794
+      },
+      "observation": {
+        "input_token_estimate": 1638,
+        "selected_ids": [
+          "D21:15",
+          "D21:18",
+          "D23:3",
+          "D29:10"
+        ],
+        "assessment": {
+          "format_valid": true,
+          "bare_json": true,
+          "parsed": {
+            "answer": "Stout",
+            "evidence": [
+              "D21:15"
+            ]
+          },
+          "abstained": false,
+          "unavailable_citations": [],
+          "lexical_f1": 0.6666666666666666
+        }
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "protocol": "json",
+      "finish_reason": "stop",
+      "content": "{\"answer\":\"Stout\",\"evidence\":[\"D21:15\"]}",
+      "elapsed_seconds": 1.986
+    }
+  ],
+  "details": {
+    "question": {
+      "id": "conv-47-q45",
+      "conversation": "conv-47",
+      "source_index": 6,
+      "qa_index": 45,
+      "question": "What kind of beer does McGee's bar serve?",
+      "answer": "Stout, lager",
+      "evidence": [
+        "D21:15",
+        "D21:17",
+        "D23:3"
+      ],
+      "category": 1
+    },
+    "neighbor_radius": 0,
+    "bundle_sha256": "513d937965076dfcad29d6e8bb0b22d95de23854070e415134f79f84db08b0e2",
+    "note": "摘要固定为已有材料，本次重新生成查询与回答；未重新生成摘要，不含标注原文组。"
+  },
+  "source_sha256": {
+    "lesson_api.py": "a001c8725d5db8a734d59d1f999a497831e4db1860755a84060ee535e5f0bee8",
+    "chat_response.py": "4125e14431dbbce979223f8f76dac2049e92c88c20ffbf07ea23e292a83182fc",
+    "read_case.py": "eb44aeecba66c4f54eb13f89344e6df6cb11cb051e49d865ace91d9b677bce45",
+    "protocol.py": "e773c9485471aa63e77c6e693666e11371a6eb77ec5e634305d1ec2f487bc078",
+    "reading.py": "2bbc56d2dfefc853bf0894e2d12ccac325397c9e69759d08f79a318b996dec1a"
+  },
+  "usage": {
+    "requests_started": 4,
+    "reported_total_tokens": 6131,
+    "requests_with_unknown_usage": 0
+  }
+}

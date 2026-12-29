@@ -1,0 +1,32 @@
+{
+  "label": "检查草稿，不补材料",
+  "status": "completed",
+  "usage": {
+    "prompt_tokens": 929,
+    "completion_tokens": 412,
+    "total_tokens": 1341
+  },
+  "observation": {
+    "input_token_estimate": 1018,
+    "selected_ids": [],
+    "assessment": {
+      "format_valid": true,
+      "bare_json": true,
+      "parsed": {
+        "answer": "Once",
+        "evidence": [
+          "D1:8"
+        ]
+      },
+      "abstained": false,
+      "unavailable_citations": [],
+      "lexical_f1": 0.0
+    }
+  },
+  "http_status": 200,
+  "content_type": "application/json",
+  "protocol": "json",
+  "finish_reason": "stop",
+  "content": "{\"answer\":\"Once\",\"evidence\":[\"D1:8\"]}",
+  "elapsed_seconds": 3.402
+}

@@ -1,0 +1,52 @@
+{
+  "label": "查回原文后回答",
+  "status": "completed",
+  "usage": {
+    "prompt_tokens": 2323,
+    "completion_tokens": 492,
+    "total_tokens": 2815
+  },
+  "observation": {
+    "input_token_estimate": 2434,
+    "selected_ids": [
+      "D1:7",
+      "D1:8",
+      "D1:9",
+      "D2:18",
+      "D2:19",
+      "D2:20",
+      "D2:23",
+      "D2:24",
+      "D2:25",
+      "D15:15",
+      "D15:16",
+      "D15:17",
+      "D24:1",
+      "D24:2",
+      "D24:3",
+      "D30:2",
+      "D30:3",
+      "D30:4"
+    ],
+    "assessment": {
+      "format_valid": true,
+      "bare_json": true,
+      "parsed": {
+        "answer": "Twice",
+        "evidence": [
+          "D1:8",
+          "D2:24"
+        ]
+      },
+      "abstained": false,
+      "unavailable_citations": [],
+      "lexical_f1": 0.0
+    }
+  },
+  "http_status": 200,
+  "content_type": "application/json",
+  "protocol": "json",
+  "finish_reason": "stop",
+  "content": "{\"answer\":\"Twice\",\"evidence\":[\"D1:8\",\"D2:24\"]}",
+  "elapsed_seconds": 3.531
+}
